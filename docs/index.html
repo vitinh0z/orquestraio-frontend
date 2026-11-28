@@ -1,992 +1,599 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Orquestraio — Um endpoint. Qualquer gateway.</title>
-<meta name="description" content="Pare de reescrever integração de pagamento. Stripe, Mercado Pago e PayPal com uma única chamada. Troca de gateway sem mudar uma linha de código.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Orquestraio | Cada pagamento no provedor certo</title>
+<meta name="description" content="Conecte uma vez e receba por vários provedores. O Orquestraio escolhe o provedor de cada pagamento e, se um cair, a venda segue por outro.">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:title" content="Orquestraio | Cada pagamento no provedor certo">
+<meta property="og:description" content="Conecte uma vez e receba por vários provedores. Se um cair, a venda segue por outro.">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://api.fontshare.com">
+<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
+<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,300;12..96,400;12..96,500;12..96,600;12..96,700;12..96,800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root {
-  --bg: #07070a;
-  --bg2: #0d0d12;
-  --bg3: #111118;
-  --bg4: #18181f;
-  --border: rgba(255,255,255,.06);
-  --border2: rgba(255,255,255,.10);
-  --border3: rgba(255,255,255,.18);
-  --purple: #8b5cf6;
-  --purple2: #a78bfa;
-  --purple3: #c4b5fd;
-  --purpleglow: rgba(139,92,246,.15);
-  --purpledim: rgba(139,92,246,.25);
-  --tx: #f0eff4;
-  --tx2: #8b8a98;
-  --tx3: #48474f;
-  --green: #34d399;
-  --amber: #f59e0b;
-  --blue: #60a5fa;
-  --fn: 'DM Sans', system-ui, sans-serif;
-  --fd: 'Bricolage Grotesque', sans-serif;
-  --fm: 'JetBrains Mono', monospace;
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; overflow-x: hidden; }
-body {
-  background: var(--bg);
-  color: var(--tx2);
-  font-family: var(--fn);
-  font-size: 15px;
-  line-height: 1.65;
-  -webkit-font-smoothing: antialiased;
-}
-
-body::after {
-  content: '';
-  position: fixed; inset: 0;
-  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
-  opacity: .018; pointer-events: none; z-index: 9998;
-}
-
-a { color: var(--purple2); text-decoration: none; }
-a:hover { color: var(--purple3); }
-::-webkit-scrollbar { width: 4px; }
-::-webkit-scrollbar-track { background: var(--bg); }
-::-webkit-scrollbar-thumb { background: var(--bg4); border-radius: 2px; }
-
-#pbar {
-  position: fixed; top: 0; left: 0; height: 1px;
-  background: linear-gradient(90deg, var(--purple), var(--purple2));
-  z-index: 9999; width: 0; transition: width .08s linear; pointer-events: none;
-}
-
-/* ── NAV ── */
-nav {
-  position: fixed; top: 0; left: 0; right: 0; height: 56px;
-  border-bottom: 1px solid var(--border);
-  background: rgba(7,7,10,.88);
-  backdrop-filter: blur(24px) saturate(180%);
-  z-index: 200;
-}
-.nav-in {
-  max-width: 1100px; margin: 0 auto;
-  display: flex; align-items: center; height: 100%; padding: 0 1.5rem;
-}
-.nav-logo {
-  display: flex; align-items: center; gap: .55rem;
-  margin-right: 2.5rem; flex-shrink: 0;
-  font-family: var(--fd); font-weight: 700; font-size: .95rem; color: var(--tx);
-}
-.nav-logo:hover { color: var(--tx); }
-.logo-mark {
-  width: 28px; height: 28px;
-  background: linear-gradient(135deg, var(--purple), #6d28d9);
-  border-radius: 7px;
-  display: flex; align-items: center; justify-content: center;
-  box-shadow: 0 0 0 1px rgba(139,92,246,.4), 0 4px 16px rgba(139,92,246,.2);
-}
-.logo-mark svg { width: 13px; height: 13px; }
-.nav-ver {
-  font-family: var(--fm); font-size: .6rem; color: var(--tx3);
-  border: 1px solid var(--border2); padding: .08rem .3rem; border-radius: 3px;
-}
-.nav-links { display: flex; align-items: center; gap: .1rem; }
-.nav-lnk {
-  padding: .3rem .65rem; color: var(--tx2); font-size: .845rem;
-  border-radius: 6px; transition: color .1s, background .1s; white-space: nowrap;
-  display: inline-flex; align-items: center; gap: .32rem;
-}
-.nav-lnk:hover { color: var(--tx); background: rgba(255,255,255,.04); }
-.nav-right { display: flex; align-items: center; gap: .45rem; margin-left: auto; }
-
-.btn {
-  display: inline-flex; align-items: center; gap: .42rem;
-  padding: .44rem 1.05rem; border-radius: 7px;
-  font-size: .845rem; font-weight: 500; font-family: var(--fn);
-  cursor: pointer; transition: all .15s; border: 1px solid transparent;
-  white-space: nowrap; text-decoration: none;
-}
-.btn svg { width: 13px; height: 13px; flex-shrink: 0; }
-.btn-ghost { background: transparent; color: var(--tx2); border-color: var(--border2); }
-.btn-ghost:hover { border-color: var(--border3); color: var(--tx); background: rgba(255,255,255,.04); }
-.btn-primary { background: var(--purple); color: #fff; border-color: var(--purple); font-weight: 600; }
-.btn-primary:hover { background: #7c3aed; border-color: #7c3aed; color: #fff; box-shadow: 0 0 24px rgba(139,92,246,.35); }
-.btn-lg { padding: .62rem 1.4rem; font-size: .93rem; border-radius: 8px; }
-
-.nav-ham {
-  display: none; margin-left: auto; width: 34px; height: 34px;
-  border: 1px solid var(--border); border-radius: 7px;
-  background: none; color: var(--tx2); cursor: pointer;
-  align-items: center; justify-content: center;
-}
-.nav-ham svg { width: 15px; height: 15px; }
-
-/* ── MOBILE DRAWER ── */
-.mob-drw {
-  position: fixed; top: 56px; left: 0; right: 0; bottom: 0;
-  background: rgba(7,7,10,.97); backdrop-filter: blur(20px);
-  z-index: 197; overflow-y: auto;
-  transform: translateX(100%); transition: transform .2s cubic-bezier(.4,0,.2,1);
-}
-.mob-drw.open { transform: translateX(0); }
-.mob-drw-in { padding: 1.25rem; display: flex; flex-direction: column; gap: .15rem; }
-.mob-lbl { font-family: var(--fm); font-size: .58rem; text-transform: uppercase; letter-spacing: .1em; color: var(--tx3); padding: .7rem .5rem .3rem; }
-.mob-lnk { display: flex; align-items: center; gap: .5rem; padding: .6rem .7rem; border-radius: 8px; color: var(--tx2); font-size: .88rem; transition: background .1s, color .1s; }
-.mob-lnk:hover { background: rgba(255,255,255,.05); color: var(--tx); }
-.mob-lnk svg { width: 14px; height: 14px; flex-shrink: 0; color: var(--tx3); }
-.mob-div { height: 1px; background: var(--border); margin: .4rem 0; }
-.mob-cta { display: flex; flex-direction: column; gap: .6rem; padding: .9rem .5rem 0; }
-.mob-cta .btn { justify-content: center; }
-
-/* ── HERO ── */
-.hero {
-  min-height: 100vh; display: flex; align-items: center;
-  padding: 100px 1.5rem 80px; position: relative; overflow: hidden;
-}
-.hero-bg {
-  position: absolute; inset: 0; pointer-events: none;
-  background:
-    radial-gradient(ellipse 65% 55% at 50% -5%, rgba(139,92,246,.14) 0%, transparent 60%),
-    radial-gradient(ellipse 35% 40% at 80% 70%, rgba(109,40,217,.06) 0%, transparent 50%);
-}
-.hero-bg::before {
-  content: '';
-  position: absolute; inset: 0;
-  background-image: radial-gradient(rgba(139,92,246,.16) 1px, transparent 1px);
-  background-size: 32px 32px;
-  mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, black 20%, transparent 75%);
-  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 0%, black 20%, transparent 75%);
-}
-
-.hero-in {
-  max-width: 1100px; margin: 0 auto; width: 100%;
-  display: grid; grid-template-columns: 1fr 1fr;
-  gap: 5rem; align-items: center; position: relative; z-index: 2;
-}
-.hero-left { display: flex; flex-direction: column; gap: 1.5rem; }
-
-.hero-badge {
-  display: inline-flex; align-items: center; gap: .5rem;
-  font-family: var(--fm); font-size: .7rem; color: var(--purple2);
-  border: 1px solid var(--purpledim); background: rgba(139,92,246,.07);
-  padding: .3rem .8rem; border-radius: 20px; width: fit-content;
-}
-.badge-dot { width: 6px; height: 6px; border-radius: 50%; background: var(--green); box-shadow: 0 0 8px var(--green); flex-shrink: 0; }
-
-.hero-h1 {
-  font-family: var(--fd);
-  font-size: clamp(2.6rem, 4.5vw, 3.8rem);
-  font-weight: 800; line-height: 1.1; letter-spacing: -.015em; color: var(--tx);
-}
-.hero-h1 em {
-  font-style: normal;
-  background: linear-gradient(135deg, #a78bfa 0%, #c4b5fd 60%, #e9d5ff 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-}
-.hero-sub { font-size: 1rem; color: var(--tx2); line-height: 1.75; max-width: 400px; }
-.hero-acts { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
-.hero-note { font-family: var(--fm); font-size: .7rem; color: var(--tx3); }
-.hero-note a { color: var(--tx3); }
-.hero-note a:hover { color: var(--tx2); }
-
-/* ── TERMINAL ── */
-.terminal {
-  background: var(--bg2);
-  border: 1px solid var(--border2);
-  border-radius: 12px; overflow: hidden;
-  box-shadow: 0 0 0 1px rgba(139,92,246,.08), 0 32px 72px rgba(0,0,0,.65);
-}
-.term-head {
-  display: flex; align-items: center; gap: .5rem;
-  padding: .72rem 1rem; border-bottom: 1px solid var(--border);
-  background: var(--bg3);
-}
-.term-dots { display: flex; gap: .35rem; }
-.td { width: 10px; height: 10px; border-radius: 50%; }
-.td-r { background: #ff5f57; } .td-y { background: #ffbd2e; } .td-g { background: #28c840; }
-.term-title { flex: 1; text-align: center; font-family: var(--fm); font-size: .7rem; color: var(--tx3); }
-
-.term-body { padding: 1.25rem 1.35rem; font-family: var(--fm); font-size: .75rem; line-height: 1.95; }
-.tk { color: #a78bfa; } .ts { color: #fbbf24; } .tn { color: #60a5fa; }
-.tc { color: var(--tx3); font-style: italic; } .tm { color: #c4b5fd; }
-
-.term-sep { height: 1px; background: var(--border); margin: .85rem 0; }
-
-.term-resp {
-  background: rgba(52,211,153,.04); border: 1px solid rgba(52,211,153,.12);
-  border-radius: 7px; padding: .85rem 1rem;
-  animation: fadeUp .5s ease both; animation-delay: 1s; opacity: 0;
-}
-.term-resp-top { display: flex; align-items: center; justify-content: space-between; margin-bottom: .5rem; }
-.resp-ok { font-family: var(--fm); font-size: .68rem; font-weight: 600; color: var(--green); display: flex; align-items: center; gap: .35rem; }
-.resp-ok::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--green); display: block; box-shadow: 0 0 6px var(--green); }
-.resp-code { font-family: var(--fm); font-size: .68rem; color: var(--tx3); }
-.resp-body { font-family: var(--fm); font-size: .72rem; line-height: 1.85; color: #606080; }
-
-.flow-row { display: flex; align-items: center; gap: .45rem; margin: .85rem 0 0; font-family: var(--fm); font-size: .68rem; }
-.fn { padding: .22rem .58rem; border-radius: 5px; font-size: .67rem; font-weight: 500; }
-.fn-a { background: rgba(139,92,246,.12); border: 1px solid var(--purpledim); color: var(--purple2); }
-.fn-b { background: rgba(251,191,36,.08); border: 1px solid rgba(251,191,36,.2); color: #fbbf24; }
-.fn-c { background: rgba(52,211,153,.08); border: 1px solid rgba(52,211,153,.2); color: var(--green); }
-.fa { color: var(--tx3); }
-
-/* ── GATEWAYS STRIP ── */
-.gw-strip {
-  border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
-  padding: 2rem 1.5rem;
-}
-.gw-in {
-  max-width: 1100px; margin: 0 auto;
-  display: flex; align-items: center; justify-content: center;
-  gap: .75rem; flex-wrap: wrap;
-}
-.gw-pill {
-  display: flex; align-items: center; gap: .55rem;
-  padding: .5rem 1.1rem; border: 1px solid var(--border2);
-  border-radius: 8px; font-family: var(--fn); font-size: .85rem;
-  color: var(--tx2); background: var(--bg2);
-  transition: border-color .15s, color .15s, background .15s;
-}
-.gw-pill:hover { border-color: var(--border3); color: var(--tx); background: var(--bg3); }
-.gw-pill svg { flex-shrink: 0; }
-.gw-sep { color: var(--tx3); font-size: .75rem; }
-
-/* ── SECTIONS ── */
-.sec { padding: 96px 1.5rem; position: relative; z-index: 1; }
-.sec-in { max-width: 1100px; margin: 0 auto; }
-.eyebrow {
-  font-family: var(--fm); font-size: .65rem; text-transform: uppercase;
-  letter-spacing: .12em; color: var(--purple2); margin-bottom: .6rem;
-}
-.sec-h {
-  font-family: var(--fd); font-size: clamp(1.8rem, 2.8vw, 2.4rem);
-  font-weight: 700; color: var(--tx); letter-spacing: -.01em; line-height: 1.2;
-  margin-bottom: .7rem;
-}
-.sec-d { font-size: .95rem; color: var(--tx2); line-height: 1.75; max-width: 500px; }
-.alt { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
-
-/* ── PROBLEM ── */
-.problem-grid {
-  display: grid; grid-template-columns: 1fr 1fr 1fr;
-  gap: 1px; background: var(--border);
-  border: 1px solid var(--border); border-radius: 12px;
-  overflow: hidden; margin-top: 3rem;
-}
-.prob-card { background: var(--bg2); padding: 2rem; }
-.prob-n {
-  font-family: var(--fd); font-size: 2.5rem; font-weight: 800;
-  color: var(--tx); letter-spacing: -.02em; line-height: 1; margin-bottom: .6rem;
-  background: linear-gradient(135deg, var(--tx) 0%, var(--tx2) 100%);
-  -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
-}
-.prob-h { font-family: var(--fd); font-size: 1rem; font-weight: 600; color: var(--tx); margin-bottom: .4rem; }
-.prob-d { font-size: .875rem; color: var(--tx2); line-height: 1.7; }
-
-/* ── HOW IT WORKS ── */
-.steps { display: flex; flex-direction: column; gap: 0; margin-top: 3rem; }
-.step {
-  display: grid; grid-template-columns: 56px 1fr;
-  gap: 1.5rem; align-items: start;
-  padding: 2rem 0; border-bottom: 1px solid var(--border);
-  position: relative;
-}
-.step:last-child { border-bottom: none; }
-.step-n {
-  width: 40px; height: 40px; border-radius: 10px;
-  background: rgba(139,92,246,.1); border: 1px solid var(--purpledim);
-  font-family: var(--fd); font-size: 1.1rem; font-weight: 800; color: var(--purple2);
-  display: flex; align-items: center; justify-content: center; flex-shrink: 0; margin-top: 2px;
-}
-.step-h { font-family: var(--fd); font-size: 1.05rem; font-weight: 700; color: var(--tx); margin-bottom: .35rem; }
-.step-d { font-size: .9rem; color: var(--tx2); line-height: 1.72; max-width: 520px; }
-
-/* ── BEFORE / AFTER ── */
-.ba-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; margin-top: 3rem; }
-.ba-card { background: var(--bg2); }
-.ba-head {
-  display: flex; align-items: center; gap: .6rem;
-  padding: .75rem 1.25rem; border-bottom: 1px solid var(--border);
-  background: var(--bg3); font-family: var(--fm); font-size: .72rem;
-}
-.ba-label-bad { color: #f87171; }
-.ba-label-good { color: var(--green); }
-.ba-body { padding: 1.25rem 1.35rem; overflow-x: auto; }
-.ba-body pre { font-family: var(--fm); font-size: .74rem; line-height: 1.9; color: #6060888; white-space: pre; }
-.tk { color: #a78bfa; } .ts { color: #fbbf24; } .tn { color: #60a5fa; }
-.tc { color: #3e3d52; font-style: italic; } .tm { color: #c4b5fd; }
-.te { color: #34d399; } .tp { color: #55556688; }
-
-/* ── PRICING ── */
-.pricing-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 14px; overflow: hidden; margin-top: 3rem; }
-.plan { background: var(--bg2); padding: 2.25rem 2rem; display: flex; flex-direction: column; gap: 0; transition: background .2s; }
-.plan:hover { background: var(--bg3); }
-.plan-featured { background: var(--bg3); border-left: 1px solid var(--purpledim); border-right: 1px solid var(--purpledim); position: relative; }
-.plan-featured::before { content: 'Mais popular'; position: absolute; top: -1px; left: 50%; transform: translateX(-50%); font-family: var(--fm); font-size: .62rem; font-weight: 600; color: var(--bg); background: var(--purple2); padding: .2rem .75rem; border-radius: 0 0 6px 6px; letter-spacing: .04em; }
-.plan-name { font-family: var(--fd); font-size: .85rem; font-weight: 600; color: var(--tx2); margin-bottom: 1.25rem; text-transform: uppercase; letter-spacing: .08em; }
-.plan-price { display: flex; align-items: flex-end; gap: .35rem; margin-bottom: .5rem; }
-.plan-val { font-family: var(--fd); font-size: 2.4rem; font-weight: 800; color: var(--tx); letter-spacing: -.02em; line-height: 1; }
-.plan-currency { font-family: var(--fd); font-size: 1.1rem; font-weight: 600; color: var(--tx2); margin-bottom: .25rem; }
-.plan-period { font-family: var(--fn); font-size: .8rem; color: var(--tx3); margin-bottom: .25rem; }
-.plan-desc { font-size: .845rem; color: var(--tx2); line-height: 1.65; margin-bottom: 1.75rem; min-height: 42px; }
-.plan-cta { display: flex; margin-bottom: 1.75rem; }
-.plan-cta .btn { width: 100%; justify-content: center; }
-.plan-divider { height: 1px; background: var(--border); margin-bottom: 1.5rem; }
-.plan-features { list-style: none; display: flex; flex-direction: column; gap: .6rem; }
-.plan-features li { display: flex; align-items: flex-start; gap: .55rem; font-size: .845rem; color: var(--tx2); line-height: 1.5; }
-.pf-check { color: var(--green); flex-shrink: 0; margin-top: 1px; font-size: .9rem; }
-.pf-dim { color: var(--tx3); }
-.plan-tag { display: inline-flex; font-family: var(--fm); font-size: .58rem; padding: .1rem .35rem; border-radius: 3px; border: 1px solid; font-weight: 600; letter-spacing: .03em; margin-left: .4rem; vertical-align: middle; }
-.pt-soon { background: rgba(245,158,11,.08); color: var(--amber); border-color: rgba(245,158,11,.2); }
-
-/* ── FEATURES ── */
-.feat-grid { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 1.5rem; margin-top: 3rem; }
-.feat {
-  background: var(--bg2); border: 1px solid var(--border);
-  border-radius: 12px; padding: 2rem;
-  transition: border-color .2s, background .2s;
-}
-.feat:hover { border-color: var(--border2); background: var(--bg3); }
-.feat-ico {
-  width: 40px; height: 40px; border-radius: 10px;
-  background: var(--bg4); border: 1px solid var(--border2);
-  display: flex; align-items: center; justify-content: center; margin-bottom: 1.2rem;
-}
-.feat-ico svg { width: 18px; height: 18px; }
-.feat-h { font-family: var(--fd); font-size: 1rem; font-weight: 700; color: var(--tx); margin-bottom: .45rem; }
-.feat-d { font-size: .875rem; color: var(--tx2); line-height: 1.72; }
-
-/* ── CTA ── */
-.cta-sec { padding: 96px 1.5rem; text-align: center; }
-.cta-wrap {
-  max-width: 620px; margin: 0 auto;
-  background: var(--bg2); border: 1px solid var(--border2);
-  border-radius: 16px; padding: 5rem 3rem; position: relative; overflow: hidden;
-}
-.cta-glow {
-  position: absolute; inset: 0; pointer-events: none;
-  background: radial-gradient(ellipse 80% 60% at 50% 50%, rgba(139,92,246,.1) 0%, transparent 65%);
-}
-.cta-h {
-  font-family: var(--fd); font-size: clamp(1.7rem, 3vw, 2.4rem);
-  font-weight: 800; color: var(--tx); letter-spacing: -.01em; line-height: 1.18;
-  margin-bottom: .75rem; position: relative; z-index: 1;
-}
-.cta-d { color: var(--tx2); font-size: .95rem; margin-bottom: 2rem; position: relative; z-index: 1; line-height: 1.7; }
-.cta-acts { display: flex; align-items: center; justify-content: center; gap: .6rem; flex-wrap: wrap; position: relative; z-index: 1; }
-.cta-note { margin-top: 1.2rem; font-family: var(--fm); font-size: .65rem; color: var(--tx3); position: relative; z-index: 1; }
-
-/* ── FOOTER ── */
-footer { border-top: 1px solid var(--border); padding: 3.5rem 1.5rem 0; }
-.ft-in { max-width: 1100px; margin: 0 auto; }
-.ft-grid { display: grid; grid-template-columns: 2fr 1fr 1fr 1fr 1fr; gap: 2.5rem; padding-bottom: 2.75rem; border-bottom: 1px solid var(--border); }
-.ft-brand { display: flex; flex-direction: column; gap: .9rem; }
-.ft-logo { display: flex; align-items: center; gap: .5rem; font-family: var(--fd); font-weight: 700; font-size: .9rem; color: var(--tx); }
-.ft-logo:hover { color: var(--tx); }
-.ft-logo-m { width: 24px; height: 24px; background: linear-gradient(135deg, var(--purple), #6d28d9); border-radius: 6px; display: flex; align-items: center; justify-content: center; }
-.ft-logo-m svg { width: 12px; height: 12px; }
-.ft-tag { font-size: .82rem; color: var(--tx3); line-height: 1.65; max-width: 230px; }
-.ft-soc { display: flex; gap: .45rem; }
-.ft-si { width: 30px; height: 30px; border: 1px solid var(--border); border-radius: 7px; display: flex; align-items: center; justify-content: center; color: var(--tx3); transition: all .12s; }
-.ft-si:hover { border-color: var(--border2); color: var(--tx2); }
-.ft-si svg { width: 13px; height: 13px; }
-.ft-col-h { font-family: var(--fd); font-size: .75rem; font-weight: 600; color: var(--tx); margin-bottom: 1rem; }
-.ft-links { display: flex; flex-direction: column; gap: .5rem; }
-.ft-lnk { font-size: .82rem; color: var(--tx3); transition: color .1s; }
-.ft-lnk:hover { color: var(--tx2); }
-.ft-bot { display: flex; align-items: center; justify-content: space-between; padding: 1.2rem 0; flex-wrap: wrap; gap: .7rem; }
-.ft-copy { font-family: var(--fm); font-size: .67rem; color: var(--tx3); }
-
-.tag {
-  display: inline-flex; align-items: center; font-family: var(--fm);
-  font-size: .6rem; padding: .1rem .36rem; font-weight: 600;
-  letter-spacing: .02em; border-radius: 4px; border: 1px solid; white-space: nowrap;
-}
-.tp2 { background: rgba(139,92,246,.09); color: var(--purple2); border-color: rgba(139,92,246,.25); }
-
-/* ── ANIMATIONS ── */
-@keyframes fadeUp { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
-.a1 { animation: fadeUp .6s ease both; animation-delay: .05s; opacity: 0; }
-.a2 { animation: fadeUp .6s ease both; animation-delay: .15s; opacity: 0; }
-.a3 { animation: fadeUp .6s ease both; animation-delay: .25s; opacity: 0; }
-.a4 { animation: fadeUp .6s ease both; animation-delay: .35s; opacity: 0; }
-.a5 { animation: fadeUp .7s ease both; animation-delay: .5s; opacity: 0; }
-
-/* ── CODE TABS ── */
-.code-block { background: var(--bg2); border: 1px solid var(--border2); border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.5); }
-.code-tabs { display: flex; align-items: center; border-bottom: 1px solid var(--border); background: var(--bg3); }
-.ctab { padding: .55rem 1.1rem; background: none; border: none; border-right: 1px solid var(--border); cursor: pointer; font-family: var(--fm); font-size: .72rem; color: var(--tx3); transition: all .12s; }
-.ctab:hover:not(.active) { color: var(--tx2); background: rgba(255,255,255,.03); }
-.ctab.active { color: var(--tx); background: var(--bg2); }
-.code-acts { display: flex; align-items: center; gap: .4rem; margin-left: auto; padding: 0 .75rem; }
-.cpybtn { display: flex; align-items: center; gap: .22rem; background: none; border: 1px solid var(--border); border-radius: 4px; padding: .18rem .5rem; color: var(--tx3); font-family: var(--fm); font-size: .6rem; cursor: pointer; transition: all .12s; }
-.cpybtn:hover { border-color: var(--border2); color: var(--tx2); }
-.cpybtn svg { width: 9px; height: 9px; }
-.code-body { overflow-x: auto; }
-.cpane { display: none; padding: 1.4rem 1.5rem; }
-.cpane.active { display: block; }
-.cpane pre { font-family: var(--fm); font-size: .775rem; line-height: 1.9; color: #7878a0; white-space: pre; }
-
-/* ── CODE SPLIT ── */
-.code-split { display: grid; grid-template-columns: 1fr 1.1fr; gap: 4.5rem; align-items: start; }
-.code-steps { display: flex; flex-direction: column; gap: 1rem; margin-top: 1.5rem; }
-.cstep { display: flex; align-items: flex-start; gap: .8rem; }
-.cstep-n { width: 22px; height: 22px; border-radius: 50%; flex-shrink: 0; margin-top: 2px; background: rgba(139,92,246,.1); border: 1px solid var(--purpledim); font-family: var(--fm); font-size: .6rem; font-weight: 700; color: var(--purple2); display: flex; align-items: center; justify-content: center; }
-.cstep-t { font-size: .875rem; color: var(--tx2); line-height: 1.7; }
-.cstep-t strong { color: var(--tx); font-weight: 600; }
-.cstep-t code { font-family: var(--fm); font-size: .78em; background: rgba(255,255,255,.06); border: 1px solid var(--border2); padding: .08em .32em; border-radius: 4px; color: var(--tx); }
-
-/* ── RESPONSIVE ── */
-@media (max-width: 1000px) {
-  .ft-grid { grid-template-columns: 1fr 1fr 1fr; gap: 2rem; }
-  .ft-brand { grid-column: span 3; }
-}
-@media (max-width: 860px) {
-  .nav-links, .nav-right .btn-ghost { display: none; }
-  .nav-ham { display: flex; }
-  .hero-in { grid-template-columns: 1fr; gap: 2.5rem; }
-  .hero-right { order: -1; }
-  .problem-grid { grid-template-columns: 1fr; }
-  .feat-grid { grid-template-columns: 1fr; }
-  .ba-grid { grid-template-columns: 1fr; }
-  .pricing-grid { grid-template-columns: 1fr; }
-  .code-split { grid-template-columns: 1fr; }
-}
-@media (max-width: 640px) {
-  .hero-h1 { font-size: 2.4rem; }
-  .sec { padding: 70px 1.5rem; }
-  .ft-grid { grid-template-columns: 1fr 1fr; }
-  .ft-brand { grid-column: span 2; }
-  .cta-wrap { padding: 3rem 1.5rem; }
-  .gw-sep { display: none; }
-}
-</style>
+<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
+<link rel="stylesheet" href="landing.css">
 </head>
 <body>
-<div id="pbar"></div>
+<a class="skip" href="#main">Pular para o conteúdo</a>
 
-<!-- NAV -->
-<nav>
-  <div class="nav-in">
-    <a href="#" class="nav-logo">
-      <div class="logo-mark">
-        <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
-      </div>
+<svg class="defs" aria-hidden="true" focusable="false">
+  <filter id="pressed-ink" x="-6%" y="-12%" width="112%" height="124%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="n"/>
+    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" result="m"/>
+    <feComposite in="SourceGraphic" in2="m" operator="in" result="ink"/>
+    <feDropShadow in="ink" dx="-0.6" dy="-0.8" stdDeviation="0" flood-color="currentColor" flood-opacity="0.22"/>
+  </filter>
+</svg>
+
+<header class="nav">
+  <div class="nav__bar stock">
+    <a class="mark" href="#" aria-label="Orquestraio, início">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
       Orquestraio
-      <span class="nav-ver">v0.4</span>
     </a>
-    <div class="nav-links">
-      <a href="https://docs.orquestraio.com" class="nav-lnk">Docs</a>
-      <a href="#pricing" class="nav-lnk">Preços</a>
-      <a href="https://docs.orquestraio.com/changelog.html" class="nav-lnk">Changelog <span class="tag tp2" style="margin-left:2px">Novo</span></a>
-      <a href="https://github.com/vitinh0z/orquestraio" target="_blank" rel="noopener" class="nav-lnk">GitHub</a>
-    </div>
-    <div class="nav-right">
-      <a href="https://docs.orquestraio.com" class="btn btn-ghost">Documentação</a>
-      <a href="https://docs.orquestraio.com/quickstart.html" class="btn btn-primary">Começar →</a>
-    </div>
-    <button class="nav-ham" id="navHam" onclick="toggleMobile()" aria-label="Menu">
-      <svg id="hamIco" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
-    </button>
-  </div>
-</nav>
-
-<!-- MOBILE DRAWER -->
-<div class="mob-drw" id="mobDrw" aria-hidden="true">
-  <div class="mob-drw-in">
-    <div class="mob-lbl">Produto</div>
-    <a href="https://docs.orquestraio.com" class="mob-lnk">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
-      Documentação
-    </a>
-    <a href="https://docs.orquestraio.com/quickstart.html" class="mob-lnk">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polygon points="5 3 19 12 5 21 5 3"/></svg>
-      Primeiros Passos
-    </a>
-    <a href="https://docs.orquestraio.com/changelog.html" class="mob-lnk">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="9 11 12 14 22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
-      Changelog
-    </a>
-    <a href="https://github.com/vitinh0z/orquestraio" target="_blank" rel="noopener" class="mob-lnk">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-      GitHub
-    </a>
-    <div class="mob-div"></div>
-    <div class="mob-cta">
-      <a href="https://docs.orquestraio.com/quickstart.html" class="btn btn-primary btn-lg">Começar agora →</a>
-      <a href="https://docs.orquestraio.com" class="btn btn-ghost btn-lg">Ver documentação</a>
-    </div>
-  </div>
-</div>
-
-<!-- HERO -->
-<section class="hero">
-  <div class="hero-bg"></div>
-  <div class="hero-in">
-    <div class="hero-left">
-      <div class="a1">
-        <span class="hero-badge"><span class="badge-dot"></span>Open Source · Cloud · v0.4</span>
+    <nav class="nav__links" aria-label="Principal">
+      <a href="#caminho">Como funciona</a>
+      <a href="#vantagens">Vantagens</a>
+      <a href="#perguntas">Dúvidas</a>
+      <a href="https://docs.orquestraio.com">Documentação</a>
+    </nav>
+    <details class="nav__menu">
+      <summary>Menu</summary>
+      <div class="nav__panel stock">
+        <a href="#caminho">Como funciona</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#perguntas">Dúvidas</a>
+        <a href="https://docs.orquestraio.com">Documentação</a>
+        <a class="btn btn--ink nav__cta" href="mailto:contato@orquestraio.com?subject=Quero%20acompanhar%20o%20Orquestraio">Quero acompanhar</a>
       </div>
-      <h1 class="hero-h1 a2">
-        Pare de reescrever<br>
-        <em>integração de pagamento.</em>
-      </h1>
-      <p class="hero-sub a3">
-        Um endpoint. Stripe, Mercado Pago e PayPal. Se um gateway cair, o outro assume — sem você precisar fazer nada.
-      </p>
-      <div class="hero-acts a4">
-        <a href="https://docs.orquestraio.com/quickstart.html" class="btn btn-primary btn-lg">
-          Começar grátis →
-        </a>
-        <a href="https://github.com/vitinh0z/orquestraio" target="_blank" rel="noopener" class="btn btn-ghost btn-lg">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          Self-host
-        </a>
+    </details>
+    <a class="btn btn--ink btn--sm" href="mailto:contato@orquestraio.com?subject=Quero%20acompanhar%20o%20Orquestraio&amp;body=Ol%C3%A1!%20Quero%20acompanhar%20o%20lan%C3%A7amento%20do%20Orquestraio.%0A%0ANome%3A%0AEmpresa%3A%0AO%20que%20voc%C3%AAs%20vendem%3A%0AComo%20recebem%20pagamentos%20hoje%20(Mercado%20Pago%2C%20Stripe%2C%20PayPal...)%3A%0A">Quero acompanhar</a>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="hero" aria-labelledby="hero-h">
+  <div class="container">
+    <div class="hero__grid">
+      <div class="hero__text">
+        <h1 id="hero-h">Cada pagamento no provedor certo.</h1>
+        <p class="lead">Se um provedor cair, a venda segue por outro. Conecte uma vez.</p>
+        <div class="actions">
+          <a class="btn btn--ink" href="mailto:contato@orquestraio.com?subject=Quero%20acompanhar%20o%20Orquestraio&amp;body=Ol%C3%A1!%20Quero%20acompanhar%20o%20lan%C3%A7amento%20do%20Orquestraio.%0A%0ANome%3A%0AEmpresa%3A%0AO%20que%20voc%C3%AAs%20vendem%3A%0AComo%20recebem%20pagamentos%20hoje%20(Mercado%20Pago%2C%20Stripe%2C%20PayPal...)%3A%0A">Quero acompanhar</a>
+          <a class="btn btn--quiet" href="#caminho">Ver o caminho de uma venda</a>
+        </div>
       </div>
-      <p class="hero-note a4">Grátis para sempre no plano Starter. <a href="#pricing">Ver todos os planos →</a></p>
-    </div>
 
-    <div class="a5">
-      <div class="terminal">
-        <div class="term-head">
-          <div class="term-dots"><div class="td td-r"></div><div class="td td-y"></div><div class="td td-g"></div></div>
-          <div class="term-title">orquestraio — pagamento</div>
-        </div>
-        <div class="term-body">
-          <span style="color:#a78bfa">POST</span> <span style="color:#fbbf24">/v1/payments</span><br>
-          <span style="color:#3e3d52;font-style:italic">// uma chamada. qualquer gateway.</span><br><br>
-          <span style="color:#c4b5fd">"amount"</span>: <span style="color:#60a5fa">150.00</span>,<br>
-          <span style="color:#c4b5fd">"currency"</span>: <span style="color:#fbbf24">"BRL"</span>,<br>
-          <span style="color:#c4b5fd">"type"</span>: <span style="color:#fbbf24">"pix"</span>
-
-          <div class="term-sep"></div>
-
-          <div class="flow-row">
-            <span class="fn fn-a">Sua app</span>
-            <span class="fa">→</span>
-            <span class="fn fn-b">Orquestraio</span>
-            <span class="fa">→</span>
-            <span class="fn fn-c">Mercado Pago</span>
-          </div>
-
-          <div class="term-resp">
-            <div class="term-resp-top">
-              <span class="resp-ok">APROVADO</span>
-              <span class="resp-code">201 · 118ms</span>
+      <!-- Painel ILUSTRATIVO: o painel do produto ainda não existe. Quando houver um print real,
+           basta colocar um <img> dentro deste data-slot (base.css esconde o resto). Os pedidos 1042-1045
+           são os mesmos do mapa "Três caminhos e um plano B". -->
+      <div class="scene" data-slot="hero" data-kind="mock" data-alt="Painel ilustrativo de vendas, com o provedor usado em cada venda. Trocar por um print real quando o painel existir.">
+        <div class="dash stock" role="img" aria-label="Exemplo ilustrativo de painel: quatro vendas aprovadas. Uma delas foi desviada do Mercado Pago, que estava fora do ar, para o AbacatePay.">
+          <header class="dash__head">
+            <div>
+              <p class="dash__title">Vendas de hoje</p>
+              <p class="dash__shop">Loja Exemplo</p>
             </div>
-            <div class="resp-body">
-              <span style="color:#c4b5fd">"status"</span>: <span style="color:#34d399">"APPROVED"</span>,<br>
-              <span style="color:#c4b5fd">"amount"</span>: <span style="color:#60a5fa">150.00</span>,<br>
-              <span style="color:#c4b5fd">"gateway"</span>: <span style="color:#fbbf24">"MERCADOPAGO"</span>
-            </div>
-          </div>
+            <p class="dash__total"><span>Recebido hoje</span><b class="fig">R$ 6.280,00</b></p>
+          </header>
+          <ul class="dash__provs">
+            <li class="is-down"><i></i>Mercado Pago<small>fora do ar</small></li>
+            <li><i></i>Stripe</li>
+            <li><i></i>PayPal</li>
+            <li><i></i>AbacatePay</li>
+          </ul>
+          <ol class="dash__rows">
+            <li class="dash__row dash__row--rerouted" style="--i:3">
+              <span class="dash__no fig">#1045</span>
+              <span class="dash__sale"><b class="fig">R$ 90,00</b><span>PIX</span></span>
+              <span class="dash__to">AbacatePay<small>desviada do Mercado Pago</small></span>
+              <span class="dash__ok">Aprovado</span>
+            </li>
+            <li class="dash__row" style="--i:2">
+              <span class="dash__no fig">#1044</span>
+              <span class="dash__sale"><b class="fig">US$ 120,00</b><span>Cartão</span></span>
+              <span class="dash__to">PayPal</span>
+              <span class="dash__ok">Aprovado</span>
+            </li>
+            <li class="dash__row" style="--i:1">
+              <span class="dash__no fig">#1043</span>
+              <span class="dash__sale"><b class="fig">US$ 30,00</b><span>Cartão</span></span>
+              <span class="dash__to">Stripe</span>
+              <span class="dash__ok">Aprovado</span>
+            </li>
+            <li class="dash__row" style="--i:0">
+              <span class="dash__no fig">#1042</span>
+              <span class="dash__sale"><b class="fig">R$ 150,00</b><span>PIX</span></span>
+              <span class="dash__to">Mercado Pago</span>
+              <span class="dash__ok">Aprovado</span>
+            </li>
+          </ol>
         </div>
+        <aside class="note stock">
+          <strong>E se um provedor cair?</strong>
+          <p>A venda segue por outro, sem você fazer nada.</p>
+        </aside>
       </div>
     </div>
   </div>
 </section>
 
-<!-- GATEWAYS -->
-<div class="gw-strip">
-  <div class="gw-in">
-    <div class="gw-pill">
-      <svg viewBox="0 0 24 24" fill="#635bff" width="16" height="16"><path d="M13.976 9.15c-2.172-.806-3.356-1.426-3.356-2.409 0-.831.683-1.305 1.901-1.305 2.227 0 4.515.858 6.09 1.631l.89-5.494C18.252.975 15.697 0 12.165 0 9.667 0 7.589.654 6.104 1.872 4.56 3.147 3.757 4.992 3.757 7.218c0 4.039 2.467 5.76 6.476 7.219 2.585.92 3.445 1.574 3.445 2.583 0 .98-.84 1.545-2.354 1.545-1.875 0-4.965-.921-6.99-2.109l-.9 5.555C5.175 22.99 8.385 24 11.714 24c2.641 0 4.843-.624 6.328-1.813 1.664-1.305 2.525-3.236 2.525-5.732 0-4.128-2.524-5.851-6.591-7.305z"/></svg>
-      Stripe
-    </div>
-    <span class="gw-sep">·</span>
-    <div class="gw-pill">
-      <svg viewBox="0 0 32 32" width="16" height="16"><circle cx="16" cy="16" r="16" fill="#00b1ea"/><path d="M8 16.5l5 5 11-11" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/></svg>
-      Mercado Pago
-    </div>
-    <span class="gw-sep">·</span>
-    <div class="gw-pill">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><path d="M20.067 8.478c.492.88.556 2.014.3 3.327-.74 3.806-3.276 5.12-6.514 5.12h-.5a.805.805 0 00-.794.68l-.04.22-.63 3.993-.032.17a.804.804 0 01-.794.679H7.72a.483.483 0 01-.477-.558L8.86 12.23h.02l.54-3.44.032-.165a.804.804 0 01.794-.679h1.587c3.254 0 5.798-1.325 6.543-5.16.306-1.595.15-2.927-.65-3.864-.222-.26-.5-.476-.814-.644.18.5.277 1.053.229 1.639z" fill="#003087"/><path d="M18.905 7.083a5.38 5.38 0 00-.575-.133 7.655 7.655 0 00-1.158-.096H13.35a.803.803 0 00-.793.679l-1.049 6.65-.03.186a.805.805 0 01.794-.68h.5c3.238 0 5.774-1.314 6.514-5.12.22-1.15.18-2.11-.168-2.915-.053-.124-.107-.242-.17-.357l-.043-.214z" fill="#0070e0"/></svg>
-      PayPal
-    </div>
-    <span class="gw-sep">·</span>
-    <div class="gw-pill">
-      <svg viewBox="0 0 24 24" width="16" height="16" fill="none"><ellipse cx="12" cy="14" rx="7" ry="6" fill="#00c853"/><path d="M9 10 C9 6 15 6 15 10" stroke="#005c24" stroke-width="1.5" fill="none" stroke-linecap="round"/><circle cx="12" cy="9" r="1.5" fill="#005c24"/></svg>
-      AbacatePay
+<section class="strip" aria-label="Provedores de pagamento compatíveis">
+  <div class="container">
+    <div class="strip__row">
+      <p class="strip__lead">Conecta com</p>
+      <ul class="strip__list">
+        <li>Mercado Pago</li>
+        <li>Stripe</li>
+        <li>PayPal</li>
+        <li>AbacatePay</li>
+        <li>e outros</li>
+      </ul>
     </div>
   </div>
-</div>
+</section>
 
-<!-- PROBLEMA -->
-<div class="sec alt">
-  <div class="sec-in">
-    <div class="eyebrow">O problema</div>
-    <h2 class="sec-h">Sua equipe já perdeu dias nisso.</h2>
-    <p class="sec-d">Cada gateway tem SDK diferente, formato de erro diferente, webhook diferente. Cada nova integração é uma sprint perdida.</p>
-
-    <div class="problem-grid">
-      <div class="prob-card">
-        <div class="prob-n">3×</div>
-        <div class="prob-h">mais código sem o Orquestraio</div>
-        <div class="prob-d">Stripe, Mercado Pago e PayPal cada um com sua própria lógica, seu próprio tratamento de erro, seu próprio formato de webhook.</div>
+<section class="route" id="caminho" aria-labelledby="route-h">
+  <div class="container">
+    <div class="route__head grid12">
+      <h2 id="route-h">Três caminhos e um plano B.</h2>
+      <p class="lead">O Orquestraio olha a moeda, a forma de pagamento e o valor.</p>
+    </div>
+    <div class="route__grid grid12">
+      <figure class="map desk" data-map data-active="1" aria-label="Diagrama: a venda entra no Orquestraio, que a envia a um dos provedores. O texto ao lado descreve cada caminho.">
+        <div class="map__sales">
+          <article class="sale stock" data-sale="1">
+            <p class="sale__no">Pedido 1042</p>
+            <p class="sale__val fig">R$ 150,00</p>
+            <p class="sale__how">PIX, em reais</p>
+            <span class="pressed">Aprovado</span>
+          </article>
+          <article class="sale stock" data-sale="2">
+            <p class="sale__no">Pedido 1043</p>
+            <p class="sale__val fig">US$ 30,00</p>
+            <p class="sale__how">Cartão, em dólar</p>
+            <span class="pressed">Aprovado</span>
+          </article>
+          <article class="sale stock" data-sale="3">
+            <p class="sale__no">Pedido 1044</p>
+            <p class="sale__val fig">US$ 120,00</p>
+            <p class="sale__how">Cartão, em dólar</p>
+            <span class="pressed">Aprovado</span>
+          </article>
+          <article class="sale stock" data-sale="4">
+            <p class="sale__no">Pedido 1045</p>
+            <p class="sale__val fig">R$ 90,00</p>
+            <p class="sale__how">PIX, em reais</p>
+            <span class="pressed">Aprovado</span>
+          </article>
+        </div>
+        <div class="hub"><strong>Orquestraio</strong><span>escolhe o provedor</span></div>
+        <ul class="providers">
+          <li class="prov stock prov--down" data-provider="1">Mercado Pago<small>fora do ar</small></li>
+          <li class="prov stock" data-provider="2">Stripe</li>
+          <li class="prov stock" data-provider="3">PayPal</li>
+          <li class="prov stock" data-provider="4">AbacatePay</li>
+        </ul>
+      </figure>
+      <div class="route__panels">
+        <div class="panel" data-step="1">
+          <div class="mini" aria-hidden="true"><span class="mini__sale stock"><b class="fig">R$ 150,00</b><i>PIX</i></span><span class="mini__hub">Orquestraio</span><span class="mini__prov stock">Mercado Pago</span></div>
+          <h3>Reais vão para o Mercado Pago</h3>
+          <p>Em reais, por PIX, boleto ou cartão.</p>
+        </div>
+        <div class="panel" data-step="2">
+          <div class="mini" aria-hidden="true"><span class="mini__sale stock"><b class="fig">US$ 30,00</b><i>Cartão</i></span><span class="mini__hub">Orquestraio</span><span class="mini__prov stock">Stripe</span></div>
+          <h3>Valores menores vão para o Stripe</h3>
+          <p>Cartão abaixo de 50 dólares ou euros.</p>
+        </div>
+        <div class="panel" data-step="3">
+          <div class="mini" aria-hidden="true"><span class="mini__sale stock"><b class="fig">US$ 120,00</b><i>Cartão</i></span><span class="mini__hub">Orquestraio</span><span class="mini__prov stock">PayPal</span></div>
+          <h3>Valores maiores vão para o PayPal</h3>
+          <p>Cartão a partir de 50 dólares ou euros.</p>
+        </div>
+        <div class="panel" data-step="4">
+          <div class="mini" aria-hidden="true"><span class="mini__sale stock"><b class="fig">R$ 90,00</b><i>PIX</i></span><span class="mini__hub">Orquestraio</span><span class="mini__prov stock">Outro provedor</span></div>
+          <h3>Se um provedor cair, a venda segue</h3>
+          <p>Mercado Pago fora do ar? O PIX segue por outro provedor.</p>
+        </div>
       </div>
-      <div class="prob-card" style="border-left:1px solid var(--border)">
-        <div class="prob-n">1 sprint</div>
-        <div class="prob-h">perdida por nova integração</div>
-        <div class="prob-d">Adicionar um gateway novo hoje significa parar feature novo. Com Orquestraio, é uma linha de configuração.</div>
-      </div>
-      <div class="prob-card" style="border-left:1px solid var(--border)">
-        <div class="prob-n">2h da manhã</div>
-        <div class="prob-h">quando o gateway cai em produção</div>
-        <div class="prob-d">Sem fallback automático, uma queda de gateway significa vendas paradas até alguém acordar e trocar manualmente.</div>
-      </div>
+      <p class="route__note">Outros casos vão para o Stripe. Seu time pode escolher o provedor de uma venda.</p>
     </div>
   </div>
-</div>
+</section>
 
-<!-- COMO FUNCIONA -->
-<div class="sec">
-  <div class="sec-in">
-    <div style="display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:start">
-      <div>
-        <div class="eyebrow">Como funciona</div>
-        <h2 class="sec-h">Simples assim.</h2>
-        <p class="sec-d">Você integra uma vez. O Orquestraio cuida do resto — escolhe o melhor gateway, tenta de novo se falhar, e garante que nada se perde.</p>
-        <div class="steps">
-          <div class="step">
-            <div class="step-n">1</div>
-            <div>
-              <div class="step-h">Você faz uma chamada</div>
-              <div class="step-d">Manda o valor, a moeda e o método. Só isso. Sem escolher gateway, sem configurar SDK, sem tratar cada caso.</div>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-n">2</div>
-            <div>
-              <div class="step-h">Orquestraio decide o melhor caminho</div>
-              <div class="step-d">PIX vai automaticamente pro Mercado Pago. USD vai pro PayPal. Se um cair, o próximo assume — tudo transparente pra você.</div>
-            </div>
-          </div>
-          <div class="step">
-            <div class="step-n">3</div>
-            <div>
-              <div class="step-h">Você recebe sempre o mesmo formato</div>
-              <div class="step-d">Independente do gateway. Webhooks unificados, erros padronizados, resposta sempre igual. Seu código não muda nunca mais.</div>
-            </div>
-          </div>
-        </div>
+<section class="ops" id="vantagens" aria-labelledby="ops-h">
+  <div class="container">
+    <div class="ops__grid grid12">
+      <div class="ops__head">
+        <h2 id="ops-h">Não para, não cobra duas vezes.</h2>
+        <p class="lead">Quatro vantagens para a sua operação.</p>
       </div>
-
-      <div class="code-block" style="margin-top:3.5rem">
-        <div class="code-tabs">
-          <button class="ctab active" onclick="switchTab(this,'ct-curl')">curl</button>
-          <button class="ctab" onclick="switchTab(this,'ct-node')">Node</button>
-          <button class="ctab" onclick="switchTab(this,'ct-python')">Python</button>
-          <div class="code-acts">
-            <button class="cpybtn" id="cpyBtn" onclick="copyCode()">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar
-            </button>
-          </div>
-        </div>
-        <div class="code-body">
-          <div class="cpane active" id="ct-curl"><pre><span class="tm">curl</span> <span class="tk">-X</span> POST https://api.orquestraio.com<span class="ts">/v1/payments</span> <span class="tp">\</span>
-  <span class="tk">-H</span> <span class="ts">"x-api-key: Oz_live_..."</span> <span class="tp">\</span>
-  <span class="tk">-d</span> <span class="ts">'{
-    "amount": 150.00,
-    "currency": "BRL",
-    "type": "pix",
-    "customer": { "email": "cliente@mail.com" }
-  }'</span>
-
-<span class="tc">// 201 — funciona. sempre.</span>
-<span style="color:#606080">{</span>
-  <span class="tk">"status"</span>: <span class="te">"APPROVED"</span>,
-  <span class="tk">"amount"</span>: <span class="tn">150.00</span>,
-  <span class="tk">"gateway"</span>: <span class="ts">"MERCADOPAGO"</span>
-<span style="color:#606080">}</span></pre></div>
-          <div class="cpane" id="ct-node"><pre><span class="tc">// Node 18+ — sem SDK extra</span>
-<span class="tk">const</span> res = <span class="tk">await</span> <span class="tm">fetch</span>(<span class="ts">'https://api.orquestraio.com/v1/payments'</span>, <span class="tp">{</span>
-  <span class="tk">method</span>: <span class="ts">'POST'</span>,
-  <span class="tk">headers</span>: <span class="tp">{</span> <span class="ts">'x-api-key'</span>: <span class="ts">'Oz_live_...'</span> <span class="tp">},</span>
-  <span class="tk">body</span>: <span class="tm">JSON.stringify</span>(<span class="tp">{</span>
-    <span class="tk">amount</span>: <span class="tn">150.00</span>,
-    <span class="tk">currency</span>: <span class="ts">'BRL'</span>,
-    <span class="tk">type</span>: <span class="ts">'pix'</span>,
-    <span class="tk">customer</span>: <span class="tp">{</span> <span class="tk">email</span>: <span class="ts">'cliente@mail.com'</span> <span class="tp">}</span>
-  <span class="tp">})</span>
-<span class="tp">});</span>
-
-<span class="tk">const</span> <span class="tp">{</span> status, gateway <span class="tp">}</span> = <span class="tk">await</span> res.<span class="tm">json</span>();
-<span class="tc">// status: "APPROVED" — independente do gateway</span></pre></div>
-          <div class="cpane" id="ct-python"><pre><span class="tc"># sem SDK extra</span>
-<span class="tk">import</span> requests
-
-res = requests.<span class="tm">post</span>(
-  <span class="ts">'https://api.orquestraio.com/v1/payments'</span>,
-  headers=<span class="tp">{</span><span class="ts">'x-api-key'</span>: <span class="ts">'Oz_live_...'</span><span class="tp">}</span>,
-  json=<span class="tp">{</span>
-    <span class="ts">'amount'</span>: <span class="tn">150.00</span>,
-    <span class="ts">'currency'</span>: <span class="ts">'BRL'</span>,
-    <span class="ts">'type'</span>: <span class="ts">'pix'</span>,
-    <span class="ts">'customer'</span>: <span class="tp">{</span><span class="ts">'email'</span>: <span class="ts">'cliente@mail.com'</span><span class="tp">}</span>
-  <span class="tp">}</span>
-).<span class="tm">json</span>()
-
-<span class="tc"># res['status'] == 'APPROVED' — sempre o mesmo formato</span></pre></div>
-        </div>
-      </div>
+      <ul class="cards">
+        <li class="card stock">
+          <h3>Provedor fora do ar não para a venda</h3>
+          <p>Se um cair, o Orquestraio manda a venda para outro.</p>
+        </li>
+        <li class="card stock">
+          <h3>Pedido repetido não vira cobrança duplicada</h3>
+          <p>O mesmo pedido, enviado de novo, recebe a resposta anterior.</p>
+        </li>
+        <li class="card stock">
+          <h3>Novos provedores sem refazer nada</h3>
+          <p>Mercado Pago, Stripe, PayPal, AbacatePay e outros, pela mesma conexão.</p>
+        </li>
+        <li class="card stock">
+          <h3>Chaves e dados protegidos</h3>
+          <p>Chaves criptografadas e dados sensíveis mascarados nos registros.</p>
+        </li>
+      </ul>
     </div>
   </div>
-</div>
+</section>
 
-<!-- FEATURES -->
-<div class="sec alt">
-  <div class="sec-in">
-    <div style="text-align:center;margin-bottom:.5rem">
-      <div class="eyebrow">Por que o Orquestraio</div>
-      <h2 class="sec-h" style="max-width:480px;margin:0 auto .7rem">O que você ganha de verdade</h2>
-      <p class="sec-d" style="text-align:center;margin:0 auto">Sem jargão. Só o que importa pra quem decide.</p>
+<section class="inside" id="por-dentro" aria-labelledby="inside-h">
+  <div class="container">
+    <div class="inside__head grid12">
+      <h2 id="inside-h">Veja cada venda por dentro.</h2>
+      <p class="lead">Acompanhe o que entrou, por onde passou e o que o Orquestraio fez quando algo falhou.</p>
     </div>
 
-    <div class="feat-grid">
-      <div class="feat">
-        <div class="feat-ico">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#34d399" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-        </div>
-        <div class="feat-h">Se um gateway cair, o outro assume</div>
-        <div class="feat-d">Stripe fora do ar às 2h? O Mercado Pago entra automaticamente. Suas vendas continuam. Você dorme tranquilo.</div>
-      </div>
-      <div class="feat">
-        <div class="feat-ico">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#a78bfa" stroke-width="1.8"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M2 10h20"/></svg>
-        </div>
-        <div class="feat-h">Nunca cobra o cliente duas vezes</div>
-        <div class="feat-d">Timeout, botão clicado duas vezes, retry de rede. Não importa — o Orquestraio garante que a cobrança acontece uma única vez.</div>
-      </div>
-      <div class="feat">
-        <div class="feat-ico">
-          <svg viewBox="0 0 24 24" fill="none" stroke="#60a5fa" stroke-width="1.8"><path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/></svg>
-        </div>
-        <div class="feat-h">PIX vai pro lugar certo. USD também.</div>
-        <div class="feat-d">O gateway certo é escolhido automaticamente pela moeda e método. Você não precisa pensar nisso — e não deveria.</div>
-      </div>
-    </div>
-  </div>
-</div>
-
-<!-- PRICING -->
-<div class="sec" id="pricing">
-  <div class="sec-in">
-    <div style="text-align:center;margin-bottom:.5rem">
-      <div class="eyebrow">Preços</div>
-      <h2 class="sec-h" style="max-width:480px;margin:0 auto .7rem">Comece de graça. Escale quando precisar.</h2>
-      <p class="sec-d" style="text-align:center;margin:0 auto">Open source para sempre. Cloud gerenciado quando você não quiser cuidar de infra.</p>
-    </div>
-
-    <div class="pricing-grid">
-
-      <!-- STARTER -->
-      <div class="plan">
-        <div class="plan-name">Starter</div>
-        <div class="plan-price">
-          <span class="plan-val">Grátis</span>
-        </div>
-        <div class="plan-desc">Self-host. Open source. Para projetos pessoais, testes e primeiras integrações.</div>
-        <div class="plan-cta">
-          <a href="https://github.com/vitinh0z/orquestraio" target="_blank" rel="noopener" class="btn btn-ghost">Ver no GitHub →</a>
-        </div>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li><span class="pf-check">✓</span> Todos os gateways incluídos</li>
-          <li><span class="pf-check">✓</span> Roteamento automático</li>
-          <li><span class="pf-check">✓</span> Fallback entre gateways</li>
-          <li><span class="pf-check">✓</span> Webhooks unificados</li>
-          <li><span class="pf-check">✓</span> MIT License — sem restrições</li>
-          <li><span class="pf-dim">–</span> <span style="color:var(--tx3)">Você gerencia a infra</span></li>
-          <li><span class="pf-dim">–</span> <span style="color:var(--tx3)">Suporte via comunidade</span></li>
+    <!-- Telas ILUSTRATIVAS: o painel do produto ainda não existe. Os SVGs ficam em screens/ e são gerados
+         com as cores da landing. Quando houver prints reais, troque o data= de cada <object> por uma <img>. -->
+    <article class="feature">
+      <figure class="shot">
+        <object data="screens/vendas.svg" type="image/svg+xml" aria-label="Exemplo ilustrativo de tela com a lista de vendas do dia, o provedor de cada uma e uma venda desviada do Mercado Pago.">
+          <img src="screens/vendas.svg" alt="Exemplo ilustrativo de tela com a lista de vendas do dia, o provedor de cada uma e uma venda desviada do Mercado Pago.">
+        </object>
+      </figure>
+      <div class="feature__text">
+        <h3>Todas as vendas num só lugar</h3>
+        <p>Veja o que entrou, por qual forma de pagamento e em qual provedor, sem abrir um painel por provedor.</p>
+        <ul class="feature__list">
+          <li>Busca por pedido, cliente ou valor</li>
+          <li>Filtro por provedor e forma de pagamento</li>
+          <li>Vendas desviadas em destaque</li>
         </ul>
       </div>
+    </article>
 
-      <!-- PRO -->
-      <div class="plan plan-featured">
-        <div class="plan-name">Pro</div>
-        <div class="plan-price">
-          <span class="plan-currency">R$</span>
-          <span class="plan-val">299</span>
-          <span class="plan-period">/mês</span>
-        </div>
-        <div class="plan-desc">Cloud gerenciado. Sem servidor pra configurar, sem Redis pra manter. Só usar.</div>
-        <div class="plan-cta">
-          <a href="https://docs.orquestraio.com/quickstart.html" class="btn btn-primary">Começar grátis por 14 dias →</a>
-        </div>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li><span class="pf-check">✓</span> Tudo do Starter</li>
-          <li><span class="pf-check">✓</span> Cloud gerenciado — zero infra</li>
-          <li><span class="pf-check">✓</span> Até 50.000 transações/mês</li>
-          <li><span class="pf-check">✓</span> Dashboard de pagamentos <span class="plan-tag pt-soon">Em breve</span></li>
-          <li><span class="pf-check">✓</span> Logs em tempo real</li>
-          <li><span class="pf-check">✓</span> Suporte por email — 24h</li>
-          <li><span class="pf-check">✓</span> SLA 99.9%</li>
+    <article class="feature feature--flip">
+      <figure class="shot">
+        <object data="screens/venda.svg" type="image/svg+xml" aria-label="Exemplo ilustrativo de tela com o passo a passo de uma venda: o Mercado Pago não respondeu, a venda foi enviada ao AbacatePay e aprovada, e cobrada uma só vez.">
+          <img src="screens/venda.svg" alt="Exemplo ilustrativo de tela com o passo a passo de uma venda: o Mercado Pago não respondeu, a venda foi enviada ao AbacatePay e aprovada, e cobrada uma só vez.">
+        </object>
+      </figure>
+      <div class="feature__text">
+        <h3>Entenda o que aconteceu em cada venda</h3>
+        <p>Cada tentativa fica em ordem: qual provedor foi escolhido, o que ele respondeu e onde a venda foi aprovada.</p>
+        <ul class="feature__list">
+          <li>Histórico passo a passo</li>
+          <li>Pedido repetido cobrado uma só vez</li>
+          <li>Resposta igual à que o seu sistema recebe</li>
         </ul>
       </div>
+    </article>
 
-      <!-- ENTERPRISE -->
-      <div class="plan">
-        <div class="plan-name">Enterprise</div>
-        <div class="plan-price">
-          <span class="plan-val" style="font-size:1.8rem">Sob consulta</span>
-        </div>
-        <div class="plan-desc">Para times que precisam de volume alto, suporte dedicado e contratos personalizados.</div>
-        <div class="plan-cta">
-          <a href="mailto:contato@orquestraio.com" class="btn btn-ghost">Falar com a gente →</a>
-        </div>
-        <div class="plan-divider"></div>
-        <ul class="plan-features">
-          <li><span class="pf-check">✓</span> Tudo do Pro</li>
-          <li><span class="pf-check">✓</span> Transações ilimitadas</li>
-          <li><span class="pf-check">✓</span> Deploy dedicado (VPC)</li>
-          <li><span class="pf-check">✓</span> Gateways customizados</li>
-          <li><span class="pf-check">✓</span> Suporte com SLA garantido</li>
-          <li><span class="pf-check">✓</span> Onboarding guiado</li>
-          <li><span class="pf-check">✓</span> Contrato e NDA</li>
+    <article class="feature">
+      <figure class="shot">
+        <object data="screens/regras.svg" type="image/svg+xml" aria-label="Exemplo ilustrativo de tela com as regras que escolhem o provedor de cada venda, a ordem de reserva e os provedores conectados.">
+          <img src="screens/regras.svg" alt="Exemplo ilustrativo de tela com as regras que escolhem o provedor de cada venda, a ordem de reserva e os provedores conectados.">
+        </object>
+      </figure>
+      <div class="feature__text">
+        <h3>Você decide para onde cada venda vai</h3>
+        <p>Defina a regra por moeda, forma de pagamento e valor, e a ordem de reserva para quando um provedor falhar.</p>
+        <ul class="feature__list">
+          <li>Regras por moeda, forma e valor</li>
+          <li>Ordem de reserva entre provedores</li>
+          <li>Chaves guardadas com criptografia</li>
         </ul>
       </div>
-
-    </div>
-
-    <p style="text-align:center;margin-top:1.75rem;font-family:var(--fm);font-size:.72rem;color:var(--tx3)">
-      Acima de 50k transações no Pro? <a href="mailto:contato@orquestraio.com" style="color:var(--tx2)">Fale com a gente sobre Enterprise.</a>
-    </p>
+    </article>
   </div>
-</div>
+</section>
 
-<!-- CTA -->
-<div class="cta-sec">
-  <div class="cta-wrap">
-    <div class="cta-glow"></div>
-    <h2 class="cta-h">Integre hoje.<br>Escale amanhã.</h2>
-    <p class="cta-d">Comece no Starter grátis. Suba pro Cloud quando quiser parar de gerenciar infra. Sem lock-in — é open source.</p>
-    <div class="cta-acts">
-      <a href="https://docs.orquestraio.com/quickstart.html" class="btn btn-primary btn-lg">Começar grátis →</a>
-      <a href="#pricing" class="btn btn-ghost btn-lg">Ver planos</a>
+<section class="integ" id="integracao" aria-labelledby="integ-h">
+  <div class="container">
+    <div class="integ__grid grid12">
+      <div class="integ__text">
+        <h2 id="integ-h">Seu time de tecnologia integra uma vez</h2>
+        <p class="lead">Esta parte é para quem programa.</p>
+        <a class="btn btn--quiet" href="https://docs.orquestraio.com">Ler a documentação</a>
+      </div>
+      <div class="integ__code switch" data-switch>
+        <div class="seg" role="tablist" aria-label="Envio e resposta">
+          <button type="button" role="tab" id="tab-req" aria-selected="true" aria-controls="pane-req">Envio</button>
+          <button type="button" role="tab" id="tab-res" aria-selected="false" aria-controls="pane-res" tabindex="-1">Resposta</button>
+        </div>
+        <figure class="code stock" role="tabpanel" id="pane-req" aria-labelledby="tab-req">
+          <pre tabindex="0" aria-label="Exemplo do que o seu sistema envia para criar um pagamento"><code>POST /v1/payments
+x-api-key: sua-chave
+Content-Type: application/json
+
+{
+  <b>"idempotencyKey"</b>: "pedido-1042",
+  <b>"amount"</b>: 150.00,
+  <b>"currency"</b>: "BRL",
+  <b>"paymentMethodRequest"</b>: { "type": "pix", "token": null },
+  <b>"customer"</b>: {
+    "id": "cliente-123",
+    "email": "cliente@exemplo.com",
+    "document": "00000000000"
+  }
+}</code></pre>
+        </figure>
+        <figure class="code stock" role="tabpanel" id="pane-res" aria-labelledby="tab-res">
+          <pre tabindex="0" aria-label="Exemplo da resposta de um pagamento aprovado"><code>201 Created
+
+{
+  <b>"paymentId"</b>: "f9e8d7c6-0000-0000-0000-000000000000",
+  <b>"status"</b>: "APPROVED",
+  <b>"amount"</b>: 150.00,
+  <b>"currency"</b>: "BRL",
+  <b>"details"</b>: { "provider": "MERCADO_PAGO", "transactionId": "mp_1234567890" },
+  <b>"createdAt"</b>: "2026-06-13T10:30:00"
+}</code></pre>
+        </figure>
+      </div>
     </div>
-    <p class="cta-note">Open Source · MIT · <a href="https://github.com/vitinh0z/orquestraio" style="color:var(--tx3)">github.com/vitinh0z/orquestraio</a></p>
   </div>
-</div>
+</section>
 
-<!-- FOOTER -->
-<footer>
-  <div class="ft-in">
-    <div class="ft-grid">
-      <div class="ft-brand">
-        <a href="#" class="ft-logo">
-          <div class="ft-logo-m"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg></div>
+<section class="faq" id="perguntas" aria-labelledby="faq-h">
+  <div class="container">
+    <div class="faq__grid grid12">
+      <div class="faq__head">
+        <h2 id="faq-h">Dúvidas frequentes</h2>
+      </div>
+      <div class="faq__list">
+        <details>
+          <summary><h3>Preciso trocar minhas contas?</h3></summary>
+          <p>Não. Você mantém suas contas nos provedores, e nós guardamos as chaves criptografadas.</p>
+        </details>
+        <details>
+          <summary><h3>Quanto custa?</h3></summary>
+          <p>Ainda não há preço definido. Escreva para acompanhar e avisamos quando abrir.</p>
+        </details>
+        <details>
+          <summary><h3>É seguro?</h3></summary>
+          <p>As chaves ficam criptografadas e os dados sensíveis, mascarados nos registros.</p>
+        </details>
+        <details>
+          <summary><h3>E se um provedor sair do ar?</h3></summary>
+          <p>A venda segue por outro provedor.</p>
+        </details>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="close" id="acesso" aria-labelledby="close-h">
+  <div class="container">
+    <div class="close__grid">
+      <div class="close__text">
+        <h2 id="close-h">Quer ser avisado quando abrir?</h2>
+        <p class="lead">Conte o que vocês vendem. Respondemos por e-mail.</p>
+      </div>
+      <div class="close__card">
+        <p>Escreva para contato@orquestraio.com</p>
+        <a class="btn btn--ink" href="mailto:contato@orquestraio.com?subject=Quero%20acompanhar%20o%20Orquestraio&amp;body=Ol%C3%A1!%20Quero%20acompanhar%20o%20lan%C3%A7amento%20do%20Orquestraio.%0A%0ANome%3A%0AEmpresa%3A%0AO%20que%20voc%C3%AAs%20vendem%3A%0AComo%20recebem%20pagamentos%20hoje%20(Mercado%20Pago%2C%20Stripe%2C%20PayPal...)%3A%0A">Quero acompanhar</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="container">
+    <div class="foot__grid">
+      <div class="foot__brand">
+        <a class="mark" href="#" aria-label="Orquestraio, início">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
           Orquestraio
         </a>
-        <p class="ft-tag">Um endpoint para todos os seus gateways de pagamento.</p>
-        <div class="ft-soc">
-          <a href="https://github.com/vitinh0z/orquestraio" target="_blank" rel="noopener" class="ft-si">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>
-          </a>
-        </div>
+        <p>Um só lugar para receber por vários provedores de pagamento.</p>
       </div>
-      <div>
-        <div class="ft-col-h">Produto</div>
-        <div class="ft-links">
-          <a href="https://docs.orquestraio.com/processar-pagamento.html" class="ft-lnk">Processar Pagamento</a>
-          <a href="https://docs.orquestraio.com/smartrouter.html" class="ft-lnk">Roteamento</a>
-          <a href="https://docs.orquestraio.com/webhooks.html" class="ft-lnk">Webhooks</a>
-          <a href="https://docs.orquestraio.com/sandbox.html" class="ft-lnk">Sandbox</a>
-        </div>
-      </div>
-      <div>
-        <div class="ft-col-h">Desenvolvedores</div>
-        <div class="ft-links">
-          <a href="https://docs.orquestraio.com" class="ft-lnk">Documentação</a>
-          <a href="https://docs.orquestraio.com/quickstart.html" class="ft-lnk">Primeiros Passos</a>
-          <a href="https://docs.orquestraio.com/autenticacao.html" class="ft-lnk">Autenticação</a>
-          <a href="https://docs.orquestraio.com/erros-status.html" class="ft-lnk">Erros e Status</a>
-        </div>
-      </div>
-      <div>
-        <div class="ft-col-h">Gateways</div>
-        <div class="ft-links">
-          <a href="https://docs.orquestraio.com" class="ft-lnk">Stripe</a>
-          <a href="https://docs.orquestraio.com" class="ft-lnk">Mercado Pago</a>
-          <a href="https://docs.orquestraio.com" class="ft-lnk">PayPal</a>
-          <a href="https://docs.orquestraio.com" class="ft-lnk">AbacatePay</a>
-        </div>
-      </div>
-      <div>
-        <div class="ft-col-h">Projeto</div>
-        <div class="ft-links">
-          <a href="https://github.com/vitinh0z/orquestraio" target="_blank" rel="noopener" class="ft-lnk">GitHub</a>
-          <a href="https://docs.orquestraio.com/changelog.html" class="ft-lnk">Changelog</a>
-          <a href="https://docs.orquestraio.com/seguranca.html" class="ft-lnk">Segurança</a>
-          <a href="https://github.com/vitinh0z/orquestraio/blob/main/LICENSE" target="_blank" rel="noopener" class="ft-lnk">MIT License</a>
-        </div>
-      </div>
+      <nav aria-label="Produto">
+        <p class="foot__h">Produto</p>
+        <a href="#caminho">Como funciona</a>
+        <a href="#vantagens">Vantagens</a>
+        <a href="#perguntas">Dúvidas</a>
+      </nav>
+      <nav aria-label="Para quem integra">
+        <p class="foot__h">Para quem integra</p>
+        <a href="https://docs.orquestraio.com">Documentação</a>
+        <a href="https://docs.orquestraio.com/quickstart.html">Primeiros passos</a>
+        <a href="https://docs.orquestraio.com/referencia-api.html">Referência da API</a>
+        <a href="https://docs.orquestraio.com/changelog.html">Changelog</a>
+      </nav>
     </div>
-    <div class="ft-bot">
-      <span class="ft-copy">© 2026 Orquestraio · <a href="https://github.com/vitinh0z" style="color:var(--tx3)">@vitinh0z</a> · MIT License</span>
-    </div>
+    <p class="foot__legal">© 2026 Orquestraio</p>
   </div>
 </footer>
 
+<script src="vendor/gsap.min.js"></script>
+<script src="vendor/ScrollTrigger.min.js"></script>
 <script>
-window.addEventListener('scroll', () => {
-  document.getElementById('pbar').style.width = (scrollY / (document.body.scrollHeight - innerHeight) * 100) + '%';
-});
+/* Static fallback for the route map: swaps data-active as each step passes.
+   Skipped while the scroll-driven version below is running (.is-anim). */
+(function () {
+  var map = document.querySelector('[data-map]');
+  var panels = document.querySelectorAll('[data-step]');
+  if (!map || !panels.length || !('IntersectionObserver' in window)) return;
+  var wide = window.matchMedia('(min-width: 60.0625rem)');
+  var io = new IntersectionObserver(function (entries) {
+    if (!wide.matches || map.classList.contains('is-anim')) return;
+    entries.forEach(function (e) { if (e.isIntersecting) map.setAttribute('data-active', e.target.getAttribute('data-step')); });
+  }, { rootMargin: '-45% 0px -45% 0px' });
+  panels.forEach(function (p) { io.observe(p); });
+})();
+/* Scroll-driven route map (GSAP + ScrollTrigger). One scrubbed timeline, one unit per step:
+   sale enters -> line to the hub -> hub pulses -> line to the provider -> provider lights up -> stamp.
+   Step 4 tries Mercado Pago first, marks it down, then reroutes to AbacatePay. */
+(function () {
+  var map = document.querySelector('[data-map]');
+  var wrap = document.querySelector('.route__panels');
+  if (!map || !wrap || !window.gsap || !window.ScrollTrigger) return;
+  gsap.registerPlugin(ScrollTrigger);
 
-let mobOpen = false;
-function toggleMobile() { mobOpen ? closeMob() : openMob(); }
-function openMob() {
-  mobOpen = true;
-  document.getElementById('mobDrw').classList.add('open');
-  document.getElementById('hamIco').innerHTML = '<path d="M18 6 6 18M6 6l12 12"/>';
-  document.body.style.overflow = 'hidden';
-}
-function closeMob() {
-  mobOpen = false;
-  document.getElementById('mobDrw').classList.remove('open');
-  document.getElementById('hamIco').innerHTML = '<path d="M3 12h18M3 6h18M3 18h18"/>';
-  document.body.style.overflow = '';
-}
-document.addEventListener('keydown', e => { if (e.key === 'Escape') closeMob(); });
+  gsap.matchMedia().add('(min-width: 60.0625rem) and (prefers-reduced-motion: no-preference)', function () {
+    var NS = 'http://www.w3.org/2000/svg';
+    var hub = map.querySelector('.hub');
+    var list = map.querySelector('.providers');
+    var salesBox = map.querySelector('.map__sales');
+    var sales = gsap.utils.toArray('[data-sale]', map);
+    var provs = gsap.utils.toArray('[data-provider]', map);
+    var stamps = sales.map(function (s) { return s.querySelector('.pressed'); });
+    var downNote = provs[0].querySelector('small');
+    var prevActive = map.getAttribute('data-active');
 
-function switchTab(btn, paneId) {
-  btn.closest('.code-tabs').querySelectorAll('.ctab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
-  btn.closest('.code-block').querySelectorAll('.cpane').forEach(p => p.classList.remove('active'));
-  document.getElementById(paneId).classList.add('active');
-}
-
-function copyCode() {
-  const pane = document.querySelector('.cpane.active');
-  const btn = document.getElementById('cpyBtn');
-  if (!pane) return;
-  navigator.clipboard.writeText(pane.innerText).then(() => {
-    btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:9px;height:9px"><polyline points="20 6 9 17 4 12"/></svg>Copiado!';
-    btn.style.color = 'var(--green)';
-    setTimeout(() => {
-      btn.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:9px;height:9px"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>Copiar';
-      btn.style.color = '';
-    }, 2000);
-  });
-}
-
-const obs = new IntersectionObserver(entries => {
-  entries.forEach(e => {
-    if (e.isIntersecting) {
-      e.target.style.animation = 'fadeUp .55s ease both';
-      e.target.style.opacity = '1';
-      obs.unobserve(e.target);
+    /* wires: a quiet base layer, an ink layer that gets drawn, and one red wire for the failed attempt */
+    var svg = document.createElementNS(NS, 'svg');
+    svg.setAttribute('class', 'map__wires');
+    svg.setAttribute('aria-hidden', 'true');
+    svg.setAttribute('focusable', 'false');
+    function wire(cls) {
+      var p = document.createElementNS(NS, 'path');
+      p.setAttribute('class', cls);
+      p.setAttribute('pathLength', '1');
+      svg.appendChild(p);
+      return p;
     }
-  });
-}, { threshold: 0.08 });
+    var baseA = wire('wire');
+    var baseB = provs.map(function () { return wire('wire'); });
+    var inkA = wire('wire wire--ink');
+    var inkB = provs.map(function () { return wire('wire wire--ink'); });
+    var fail = wire('wire wire--fail');
+    map.insertBefore(svg, map.firstChild);
+    map.removeAttribute('data-active');
+    map.classList.add('is-anim');
 
-document.querySelectorAll('.prob-card, .feat, .step').forEach(el => {
-  el.style.opacity = '0';
-  obs.observe(el);
-});
+    /* coordinates come from the laid-out boxes (offset*, immune to transforms), so the wires
+       always meet the cards, whatever the font or the width */
+    function layout() {
+      var y = hub.offsetTop + hub.offsetHeight / 2;
+      var salesRight = salesBox.offsetLeft + salesBox.offsetWidth;
+      var hubLeft = hub.offsetLeft;
+      var hubRight = hubLeft + hub.offsetWidth;
+      var listLeft = list.offsetLeft;
+      var railX = (hubRight + listLeft) / 2;
+      var a = 'M' + salesRight + ' ' + y + 'H' + hubLeft;
+      svg.setAttribute('viewBox', '0 0 ' + map.clientWidth + ' ' + map.clientHeight);
+      baseA.setAttribute('d', a);
+      inkA.setAttribute('d', a);
+      provs.forEach(function (p, j) {
+        var py = list.offsetTop + p.offsetTop + p.offsetHeight / 2;
+        var d = 'M' + hubRight + ' ' + y + 'H' + railX + 'V' + py + 'H' + listLeft;
+        baseB[j].setAttribute('d', d);
+        inkB[j].setAttribute('d', d);
+        if (j === 0) fail.setAttribute('d', d);
+      });
+    }
+    layout();
+    ScrollTrigger.addEventListener('refreshInit', layout);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); ScrollTrigger.refresh(); });
+
+    /* start state: nothing sold yet, wires undrawn, providers dim */
+    gsap.set(sales, { autoAlpha: 0 });
+    gsap.set(stamps, { autoAlpha: 0 });
+    gsap.set([inkA].concat(inkB), { strokeDashoffset: 1 });
+    gsap.set(fail, { strokeDashoffset: 0, opacity: 0 });
+    gsap.set(provs, { '--on': 0, '--down': 0 });
+    gsap.set(downNote, { height: 0, opacity: 0 });
+
+    /* ~70% of the way down the viewport a step starts; its text panel is centred at about +0.8 of its unit */
+    var tl = gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: { trigger: wrap, start: 'top 70%', end: 'bottom 70%', scrub: 0.5, invalidateOnRefresh: true }
+    });
+    function seg(target, from, to, at, dur, ease) {
+      to.duration = dur;
+      to.ease = ease || 'none';
+      to.immediateRender = false;
+      tl.fromTo(target, from, to, at);
+    }
+    function pulse(at) {
+      seg(hub, { scale: 1 }, { scale: 1.05 }, at, 0.04, 'power1.out');
+      seg(hub, { scale: 1.05 }, { scale: 1 }, at + 0.04, 0.06, 'power1.in');
+    }
+    function stampIn(i, at, dur) { seg(stamps[i], { autoAlpha: 0, scale: 1.14 }, { autoAlpha: 1, scale: 1 }, at, dur, 'power3.out'); }
+
+    var plan = [{ sale: 0, to: 0 }, { sale: 1, to: 1 }, { sale: 2, to: 2 }, { sale: 3, to: 3, first: 0 }];
+    plan.forEach(function (s, i) {
+      if (i > 0) { /* clear the previous step */
+        var q = plan[i - 1];
+        seg(sales[q.sale], { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -16 }, i, 0.1, 'power2.in');
+        seg(provs[q.to], { '--on': 1 }, { '--on': 0 }, i, 0.1);
+        seg(inkB[q.to], { strokeDashoffset: 0 }, { strokeDashoffset: -1 }, i, 0.12);
+        seg(inkA, { strokeDashoffset: 0 }, { strokeDashoffset: -1 }, i, 0.12);
+      }
+      if (s.first === undefined) {
+        seg(sales[s.sale], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 }, i + 0.02, 0.12, 'power2.out');
+        seg(inkA, { strokeDashoffset: 1 }, { strokeDashoffset: 0 }, i + 0.14, 0.12);
+        pulse(i + 0.26);
+        seg(inkB[s.to], { strokeDashoffset: 1 }, { strokeDashoffset: 0 }, i + 0.28, 0.16);
+        seg(provs[s.to], { '--on': 0 }, { '--on': 1 }, i + 0.44, 0.08);
+        stampIn(s.sale, i + 0.54, 0.1);
+      } else { /* plan B: first try the provider that is down, then reroute */
+        var f = s.first;
+        seg(sales[s.sale], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 }, i + 0.02, 0.12, 'power2.out');
+        seg(inkA, { strokeDashoffset: 1 }, { strokeDashoffset: 0 }, i + 0.12, 0.1);
+        pulse(i + 0.22);
+        seg(inkB[f], { strokeDashoffset: 1 }, { strokeDashoffset: 0 }, i + 0.24, 0.12);
+        seg(inkB[f], { opacity: 1 }, { opacity: 0 }, i + 0.36, 0.02);
+        seg(fail, { opacity: 0 }, { opacity: 1 }, i + 0.36, 0.02);
+        seg(provs[f], { '--down': 0 }, { '--down': 1 }, i + 0.36, 0.06);
+        seg(downNote, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1 }, i + 0.38, 0.06);
+        seg(fail, { strokeDashoffset: 0 }, { strokeDashoffset: -1 }, i + 0.44, 0.1);
+        seg(inkB[s.to], { strokeDashoffset: 1 }, { strokeDashoffset: 0 }, i + 0.46, 0.14);
+        seg(provs[s.to], { '--on': 0 }, { '--on': 1 }, i + 0.6, 0.07);
+        stampIn(s.sale, i + 0.68, 0.09);
+      }
+    });
+    tl.to({}, { duration: 0.01 }, plan.length - 0.01); /* pad to exactly 4 units so scroll maps 1:1 */
+
+    return function () {
+      ScrollTrigger.removeEventListener('refreshInit', layout);
+      map.classList.remove('is-anim');
+      if (svg.parentNode) svg.parentNode.removeChild(svg);
+      if (prevActive) map.setAttribute('data-active', prevActive);
+    };
+  });
+})();
+(function () {
+  document.querySelectorAll("[data-switch]").forEach(function (sw) {
+    var tabs = sw.querySelectorAll("[role=tab]");
+    var panes = sw.querySelectorAll("[role=tabpanel]");
+    function show(i, focus) {
+      tabs.forEach(function (t, k) {
+        t.setAttribute("aria-selected", k === i ? "true" : "false");
+        t.setAttribute("tabindex", k === i ? "0" : "-1");
+        panes[k].hidden = k !== i;
+      });
+      if (focus) tabs[i].focus();
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener("click", function () { show(i, false); });
+      t.addEventListener("keydown", function (e) {
+        var n = null;
+        if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+        if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+        if (e.key === "Home") n = 0;
+        if (e.key === "End") n = tabs.length - 1;
+        if (n !== null) { e.preventDefault(); show(n, true); }
+      });
+    });
+    show(0, false);
+  });
+})();
 </script>
 </body>
 </html>
