@@ -16,3 +16,11 @@ _site/
 # counterproductive to check this file into the repository.
 # Details at https://github.com/github/pages-gem/issues/768
 Gemfile.lock
+
+# Ferramentas locais (estado de agentes e notas de design). Nunca publicar:
+# docs/ é servido pelo GitHub Pages.
+.omc/
+.hallmark/
+
+# Materiais de referência salvos só na máquina de quem trabalha no projeto
+referencias/
