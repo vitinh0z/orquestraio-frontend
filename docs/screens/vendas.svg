@@ -1,0 +1,109 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 640" width="960" height="640" role="img" aria-labelledby="vendas-t vendas-d">
+<title id="vendas-t">Orquestraio: lista de vendas (tela ilustrativa)</title>
+<desc id="vendas-d">Tela ilustrativa do painel: vendas do dia com valor, forma de pagamento, provedor usado e situação. Uma venda aparece desviada do Mercado Pago, que estava fora do ar.</desc>
+<style>@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap');@import url('https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;display=swap');text{font-family:'General Sans','Segoe UI',system-ui,sans-serif;fill:#1D1614}.m{font-weight:500}.b{font-weight:600}.mut{fill:#615955}.err{fill:#BE2323}.ok{fill:#21763C}.pd{fill:#BA4A34}.mono{font-family:'Geist Mono',ui-monospace,Consolas,monospace;font-weight:400}.inv{fill:#F6F3EF}.dim{fill:#A4A09D}.cot{fill:#FDFBF8}</style>
+<rect x="0" y="0" width="960" height="640" rx="0" fill="#F8F4F1"/>
+<rect x="0" y="0" width="960" height="56" rx="0" fill="#FDFBF8"/>
+<line x1="0" y1="56.5" x2="960" y2="56.5" stroke="#D9D3CF" stroke-width="1"/>
+<path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4" fill="none" stroke="#1D1614" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" transform="translate(28 16)"/>
+<text x="62" y="34" font-size="16" class="b" letter-spacing="-0.4">Orquestraio</text>
+<text x="196" y="34" font-size="14" class="b">Vendas</text>
+<rect x="196" y="54" width="46" height="2" rx="0" fill="#1D1614"/>
+<text x="262" y="34" font-size="14" class="m mut">Regras</text>
+<text x="328" y="34" font-size="14" class="m mut">Provedores</text>
+<text x="424" y="34" font-size="14" class="m mut">Chaves</text>
+<text x="884" y="33" font-size="13" class="mut" text-anchor="end">Loja Exemplo</text>
+<circle cx="910" cy="28" r="14" fill="#E8E1DD"/>
+<text x="910" y="32" font-size="11" class="b" text-anchor="middle">LE</text>
+<text x="32" y="104" font-size="28" class="b" letter-spacing="-0.8">Vendas</text>
+<text x="32" y="128" font-size="14" class="mut">Hoje, 28 de novembro</text>
+<rect x="748" y="84" width="180" height="38" rx="11" fill="#E8E1DD"/>
+<rect x="752" y="88" width="58" height="30" rx="8" fill="#FDFBF8" stroke="#D9D3CF" stroke-width="1"/>
+<text x="781" y="108" font-size="13" class="b" text-anchor="middle">Hoje</text>
+<text x="839" y="108" font-size="13" class="m mut" text-anchor="middle">7 dias</text>
+<text x="897" y="108" font-size="13" class="m mut" text-anchor="middle">30 dias</text>
+<rect x="32" y="152" width="288" height="92" rx="10" fill="#FDFBF8" stroke="#D9D3CF" stroke-width="1"/>
+<text x="52" y="178" font-size="13" class="mut">Recebido hoje</text>
+<text x="52" y="212" font-size="26" class="mono">R$ 6.280,00</text>
+<text x="52" y="232" font-size="13" class="mut">em 42 vendas aprovadas</text>
+<rect x="336" y="152" width="288" height="92" rx="10" fill="#FDFBF8" stroke="#D9D3CF" stroke-width="1"/>
+<text x="356" y="178" font-size="13" class="mut">Vendas aprovadas</text>
+<text x="356" y="212" font-size="26" class="mono">42</text>
+<text x="356" y="232" font-size="13" class="mut">de 44 recebidas hoje</text>
+<rect x="640" y="152" width="288" height="92" rx="10" fill="#FDFBF8" stroke="#D9D3CF" stroke-width="1"/>
+<text x="660" y="178" font-size="13" class="mut">Vendas desviadas</text>
+<text x="660" y="212" font-size="26" class="mono">1</text>
+<text x="660" y="232" font-size="13" class="err">Mercado Pago ficou fora do ar</text>
+<rect x="32" y="262" width="187" height="30" rx="15" fill="#F8EAE7" stroke="#BE2323" stroke-width="1"/>
+<circle cx="48" cy="277" r="4" fill="#BE2323"/>
+<text x="60" y="282" font-size="13" class="m err">Mercado Pago</text>
+<text x="153.02" y="282" font-size="12" class="err">fora do ar</text>
+<rect x="229" y="262" width="77" height="30" rx="15" fill="#FDFBF8" stroke="#D9D3CF" stroke-width="1"/>
+<circle cx="245" cy="277" r="4" fill="#21763C"/>
+<text x="257" y="282" font-size="13" class="m">Stripe</text>
+<rect x="316" y="262" width="77" height="30" rx="15" fill="#FDFBF8" stroke="#D9D3CF" stroke-width="1"/>
+<circle cx="332" cy="277" r="4" fill="#21763C"/>
+<text x="344" y="282" font-size="13" class="m">PayPal</text>
+<rect x="403" y="262" width="105" height="30" rx="15" fill="#FDFBF8" stroke="#D9D3CF" stroke-width="1"/>
+<circle cx="419" cy="277" r="4" fill="#21763C"/>
+<text x="431" y="282" font-size="13" class="m">AbacatePay</text>
+<rect x="32" y="312" width="896" height="380" rx="10" fill="#FDFBF8" stroke="#D9D3CF" stroke-width="1"/>
+<text x="56" y="337" font-size="12" class="mut">Pedido</text>
+<text x="144" y="337" font-size="12" class="mut">Valor</text>
+<text x="292" y="337" font-size="12" class="mut">Forma</text>
+<text x="392" y="337" font-size="12" class="mut">Provedor</text>
+<text x="640" y="337" font-size="12" class="mut">Situação</text>
+<text x="904" y="337" font-size="12" class="mut" text-anchor="end">Hora</text>
+<line x1="33" y1="352.5" x2="927" y2="352.5" stroke="#D9D3CF" stroke-width="1"/>
+<rect x="33" y="353" width="894" height="55" rx="0" fill="#FAE7E2"/>
+<text x="56" y="386" font-size="13" class="mono mut">#1045</text>
+<text x="144" y="386" font-size="14" class="mono">R$ 90,00</text>
+<text x="292" y="386" font-size="14">PIX</text>
+<text x="392" y="379" font-size="14" class="b">AbacatePay</text>
+<text x="392" y="397" font-size="12" class="err">desviada do Mercado Pago</text>
+<circle cx="644" cy="381.5" r="4" fill="#21763C"/>
+<text x="656" y="386" font-size="13" class="m ok">Aprovado</text>
+<text x="904" y="386" font-size="13" class="mono mut" text-anchor="end">14:32</text>
+<line x1="56" y1="408.5" x2="904" y2="408.5" stroke="#D9D3CF" stroke-width="1"/>
+<text x="56" y="442" font-size="13" class="mono mut">#1044</text>
+<text x="144" y="442" font-size="14" class="mono">US$ 120,00</text>
+<text x="292" y="442" font-size="14">Cartão</text>
+<text x="392" y="442" font-size="14" class="m">PayPal</text>
+<circle cx="644" cy="437.5" r="4" fill="#21763C"/>
+<text x="656" y="442" font-size="13" class="m ok">Aprovado</text>
+<text x="904" y="442" font-size="13" class="mono mut" text-anchor="end">14:28</text>
+<line x1="56" y1="464.5" x2="904" y2="464.5" stroke="#D9D3CF" stroke-width="1"/>
+<text x="56" y="498" font-size="13" class="mono mut">#1043</text>
+<text x="144" y="498" font-size="14" class="mono">US$ 30,00</text>
+<text x="292" y="498" font-size="14">Cartão</text>
+<text x="392" y="498" font-size="14" class="m">Stripe</text>
+<circle cx="644" cy="493.5" r="4" fill="#21763C"/>
+<text x="656" y="498" font-size="13" class="m ok">Aprovado</text>
+<text x="904" y="498" font-size="13" class="mono mut" text-anchor="end">14:21</text>
+<line x1="56" y1="520.5" x2="904" y2="520.5" stroke="#D9D3CF" stroke-width="1"/>
+<text x="56" y="554" font-size="13" class="mono mut">#1042</text>
+<text x="144" y="554" font-size="14" class="mono">R$ 150,00</text>
+<text x="292" y="554" font-size="14">PIX</text>
+<text x="392" y="554" font-size="14" class="m">Mercado Pago</text>
+<circle cx="644" cy="549.5" r="4" fill="#21763C"/>
+<text x="656" y="554" font-size="13" class="m ok">Aprovado</text>
+<text x="904" y="554" font-size="13" class="mono mut" text-anchor="end">14:02</text>
+<line x1="56" y1="576.5" x2="904" y2="576.5" stroke="#D9D3CF" stroke-width="1"/>
+<text x="56" y="610" font-size="13" class="mono mut">#1041</text>
+<text x="144" y="610" font-size="14" class="mono">R$ 59,90</text>
+<text x="292" y="610" font-size="14">Cartão</text>
+<text x="392" y="610" font-size="14" class="m">Mercado Pago</text>
+<circle cx="644" cy="605.5" r="4" fill="#BE2323"/>
+<text x="656" y="610" font-size="13" class="m err">Recusado</text>
+<text x="904" y="610" font-size="13" class="mono mut" text-anchor="end">13:47</text>
+<line x1="56" y1="632.5" x2="904" y2="632.5" stroke="#D9D3CF" stroke-width="1"/>
+<text x="56" y="666" font-size="13" class="mono mut">#1040</text>
+<text x="144" y="666" font-size="14" class="mono">€ 45,00</text>
+<text x="292" y="666" font-size="14">Cartão</text>
+<text x="392" y="666" font-size="14" class="m">Stripe</text>
+<circle cx="644" cy="661.5" r="4" fill="#21763C"/>
+<text x="656" y="666" font-size="13" class="m ok">Aprovado</text>
+<text x="904" y="666" font-size="13" class="mono mut" text-anchor="end">13:30</text>
+<defs><linearGradient id="vendas-fade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F8F4F1" stop-opacity="0"/><stop offset="1" stop-color="#F8F4F1" stop-opacity="1"/></linearGradient></defs>
+<rect x="0" y="530" width="960" height="110" fill="url(#vendas-fade)"/>
+</svg>
