@@ -1,599 +1,119 @@
-<!doctype html>
-<html lang="pt-BR">
-<head>
-<meta charset="utf-8">
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8"><title>Orquestraio | Quando um provedor para, a venda continua</title>
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Orquestraio | Cada pagamento no provedor certo</title>
-<meta name="description" content="Conecte uma vez e receba por vários provedores. O Orquestraio escolhe o provedor de cada pagamento e, se um cair, a venda segue por outro.">
+<meta name="description" content="Ligue sua loja a vários provedores de pagamento. Se um cair, outro assume a cobrança.">
+<link rel="canonical" href="https://orquestraio.com/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="Orquestraio | Cada pagamento no provedor certo">
-<meta property="og:description" content="Conecte uma vez e receba por vários provedores. Se um cair, a venda segue por outro.">
+<meta property="og:url" content="https://orquestraio.com/">
+<meta property="og:title" content="Orquestraio | Quando um provedor para, a venda continua">
+<meta property="og:description" content="Ligue sua loja a vários provedores de pagamento. Se um cair, outro assume a cobrança.">
+<meta property="og:image" content="https://orquestraio.com/cartaz.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#f7a8cb">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://api.fontshare.com">
-<link rel="preconnect" href="https://cdn.fontshare.com" crossorigin>
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600&amp;display=swap" rel="stylesheet">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400&amp;display=swap" rel="stylesheet">
-<link rel="stylesheet" href="landing.css">
-</head>
-<body>
-<a class="skip" href="#main">Pular para o conteúdo</a>
+<link rel="stylesheet" href="estilo.css"></head><body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 
-<svg class="defs" aria-hidden="true" focusable="false">
-  <filter id="pressed-ink" x="-6%" y="-12%" width="112%" height="124%" color-interpolation-filters="sRGB">
-    <feTurbulence type="fractalNoise" baseFrequency="0.7" numOctaves="2" seed="5" result="n"/>
-    <feColorMatrix in="n" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.9" result="m"/>
-    <feComposite in="SourceGraphic" in2="m" operator="in" result="ink"/>
-    <feDropShadow in="ink" dx="-0.6" dy="-0.8" stdDeviation="0" flood-color="currentColor" flood-opacity="0.22"/>
-  </filter>
-</svg>
+<header class="topo"><a href="index.html" aria-label="Orquestraio, início"><svg class="logo" viewBox="0 -92 1272 424" role="img" aria-label="Orquestraio"><g class="tubo"><path transform="translate(0)" d="M21 57A36 36 0 0 1 93 57V153A36 36 0 0 1 21 153Z"/><path transform="translate(132)" d="M21 0V210M21 80V57A36 36 0 0 1 57 21H82"/><path transform="translate(232)" d="M21 57A36 36 0 0 1 93 57V153A36 36 0 0 1 21 153ZM93 0V330"/><path transform="translate(364)" d="M21 0V153A36 36 0 0 0 57 189A36 36 0 0 0 93 153M93 0V210"/><path transform="translate(496)" d="M21 111.3H93V57A36 36 0 0 0 57 21A36 36 0 0 0 21 57V153A36 36 0 0 0 57 189A36 36 0 0 0 93 153V155.4"/><path transform="translate(628)" d="M93 63V57A36 36 0 0 0 57 21A36 36 0 0 0 21 57V75.6C21 109.2 93 100.8 93 134.4V153A36 36 0 0 1 57 189A36 36 0 0 1 21 153V147"/><path transform="translate(760)" d="M31 -88V153A36 36 0 0 0 67 189H88M0 21H88"/><path transform="translate(866)" d="M21 0V210M21 80V57A36 36 0 0 1 57 21H82"/><path transform="translate(966)" d="M21 58.8V57A36 36 0 0 1 57 21A36 36 0 0 1 93 57V210M93 105H57A36 36 0 0 0 21 141V153A36 36 0 0 0 57 189A36 36 0 0 0 93 153"/><path transform="translate(1098)" d="M21 0V210"/><circle class="pingo" cx="1119" cy="-42" r="27"/><path transform="translate(1158)" d="M21 57A36 36 0 0 1 93 57V153A36 36 0 0 1 21 153Z"/></g></svg></a>
+<nav aria-label="Principal"><a href="index.html#filme">Como funciona</a><a href="index.html#painel">Painel</a><a href="index.html#regras">Regras</a><a href="index.html#duvidas">Dúvidas</a></nav>
+<a class="botao" href="mailto:contato@orquestraio.com?subject=Quero%20acompanhar%20o%20Orquestraio&amp;body=Ol%C3%A1!%20Quero%20acompanhar%20o%20lan%C3%A7amento%20do%20Orquestraio.%0A%0ANome%3A%0AEmpresa%3A%0AO%20que%20voc%C3%AAs%20vendem%3A%0AComo%20recebem%20pagamentos%20hoje%20(Mercado%20Pago%2C%20Stripe%2C%20PayPal...)%3A%0A">Quero acompanhar</a></header>
+<main id="conteudo">
+<section class="palco"><div class="boca">
+<div class="fala"><h1>Quando um<br>provedor para,<br>a venda continua</h1><p>Ligue sua loja a vários provedores de pagamento. Se um cair, outro assume a cobrança.</p><a class="botao" href="mailto:contato@orquestraio.com?subject=Quero%20acompanhar%20o%20Orquestraio&amp;body=Ol%C3%A1!%20Quero%20acompanhar%20o%20lan%C3%A7amento%20do%20Orquestraio.%0A%0ANome%3A%0AEmpresa%3A%0AO%20que%20voc%C3%AAs%20vendem%3A%0AComo%20recebem%20pagamentos%20hoje%20(Mercado%20Pago%2C%20Stripe%2C%20PayPal...)%3A%0A">Quero acompanhar</a></div>
+<div class="cena"><svg class="so-largo" viewBox="0 0 1440 640" aria-hidden="true">
+<g class="onda" data-c='{"pontos":[[903,108],[1005,190],[1140,154],[1235,-40],[1275,-260],[1225,-490],[1325,-760]],"largura":300,"balanco":16,"nota":1.25,"notas":5,"fim":0.53}'><path class="faixa-onda" d="M905.6 105.0L916.0 111.7L929.9 121.6L946.3 133.3L964.4 145.1L982.9 155.3L1000.4 162.1L1014.2 163.7L1026.8 161.5L1040.8 157.9L1053.6 152.4L1064.2 145.5L1072.0 137.4L1077.0 128.7L1079.6 119.6L1081.3 108.8L1085.1 91.6L1090.2 68.3L1097.2 38.6L1104.5 8.2L1111.9 -23.4L1119.5 -55.4L1126.8 -86.7L1133.5 -116.2L1139.3 -144.7L1143.7 -171.7L1146.3 -196.9L1146.7 -219.7L1144.8 -239.8L1140.8 -256.6L1139.0 -260.6L1137.5 -267.3L1131.9 -284.8L1121.5 -311.6L1107.8 -347.1L1093.4 -391.4L1082.2 -445.5L1079.5 -507.9L1086.6 -567.4L1099.1 -622.7L1114.6 -674.6L1131.2 -722.5L1147.2 -764.5L1160.5 -797.9L1169.6 -820.9L1221.2 -800.4L1212.0 -777.2L1198.8 -744.2L1183.3 -703.4L1167.4 -657.5L1152.7 -608.4L1141.2 -557.5L1134.9 -505.3L1137.2 -452.8L1146.9 -406.2L1159.9 -366.1L1173.1 -332.0L1184.1 -303.6L1191.2 -281.3L1194.2 -266.0L1195.4 -252.3L1196.5 -230.7L1195.3 -207.2L1191.9 -182.0L1186.4 -155.5L1179.4 -127.9L1171.4 -99.6L1162.7 -70.9L1153.5 -40.8L1144.1 -9.7L1134.7 21.3L1125.4 51.2L1116.5 80.1L1108.9 103.9L1102.1 122.5L1096.3 135.3L1089.2 145.8L1080.1 154.7L1068.8 162.2L1055.5 167.9L1040.7 171.7L1025.3 173.6L1011.1 173.8L996.0 169.9L978.5 161.3L960.4 149.6L943.1 136.6L927.5 123.9L914.4 113.3L904.7 106.1Z"/><path class="faixa-onda" d="M904.3 106.5L913.8 113.9L926.7 124.8L942.0 137.7L959.1 151.1L976.9 163.3L994.5 172.6L1010.0 177.3L1024.8 177.8L1040.7 176.5L1056.2 173.3L1070.5 168.0L1083.0 160.8L1093.5 151.7L1102.1 140.8L1109.4 127.3L1117.3 108.2L1125.7 84.2L1135.3 55.6L1145.3 25.8L1155.4 -4.9L1165.4 -35.6L1175.3 -65.3L1184.7 -93.8L1193.6 -122.0L1201.5 -149.8L1207.9 -176.8L1212.4 -202.8L1214.6 -227.6L1214.5 -250.9L1213.6 -267.9L1210.1 -286.3L1202.4 -310.2L1191.2 -339.2L1178.2 -372.8L1165.7 -411.4L1156.5 -455.3L1154.4 -504.3L1160.4 -554.1L1171.6 -603.4L1185.9 -651.5L1201.6 -696.7L1217.0 -737.1L1230.1 -769.9L1239.3 -793.2L1290.9 -772.7L1281.6 -749.3L1268.7 -716.8L1253.7 -677.7L1238.7 -634.3L1225.2 -589.1L1215.0 -544.2L1209.8 -501.7L1211.5 -462.7L1219.2 -426.1L1230.4 -391.8L1242.9 -359.6L1254.6 -329.1L1263.8 -300.3L1268.9 -273.2L1269.1 -246.6L1266.3 -218.5L1261.0 -190.2L1253.4 -161.9L1244.2 -133.5L1233.7 -105.3L1222.5 -77.3L1211.1 -49.5L1199.5 -20.9L1187.5 8.9L1175.4 38.9L1163.5 68.1L1152.0 95.9L1141.1 120.5L1130.1 141.0L1118.8 156.6L1105.8 168.8L1091.1 178.1L1075.1 184.7L1058.1 188.7L1040.6 190.4L1023.3 189.8L1006.9 187.3L990.1 180.3L972.5 169.2L955.1 155.6L938.8 141.0L924.3 127.1L912.2 115.5L903.3 107.6Z"/><path class="faixa-onda" d="M903.0 108.0L911.7 116.0L923.4 127.9L937.7 142.2L953.7 157.2L970.9 171.3L988.5 183.1L1005.8 190.8L1022.8 194.1L1040.6 195.2L1058.8 194.1L1076.8 190.6L1094.0 184.2L1110.1 174.8L1124.6 162.1L1137.4 145.8L1149.4 124.8L1161.3 100.0L1173.3 72.5L1186.1 43.4L1198.8 13.7L1211.4 -15.8L1223.7 -44.0L1235.8 -71.4L1247.8 -99.4L1259.2 -127.8L1269.4 -156.7L1278.0 -185.8L1284.5 -215.4L1288.3 -245.2L1288.3 -275.1L1282.7 -305.2L1273.0 -335.7L1261.0 -366.7L1248.7 -398.5L1238.0 -431.3L1230.8 -465.2L1229.3 -500.7L1234.2 -540.7L1244.1 -584.1L1257.2 -628.3L1272.1 -671.0L1286.8 -709.7L1299.7 -742.0L1309.0 -765.5L1360.5 -745.0L1351.2 -721.4L1338.5 -689.4L1324.2 -651.9L1310.0 -611.1L1297.7 -569.8L1288.8 -530.9L1284.8 -498.1L1285.9 -472.6L1291.5 -446.1L1300.8 -417.6L1312.6 -387.1L1325.2 -354.5L1336.4 -319.3L1343.5 -280.5L1342.8 -240.9L1336.1 -206.3L1326.6 -173.3L1315.0 -141.8L1301.9 -111.6L1288.0 -82.7L1273.7 -54.9L1259.6 -28.1L1245.4 -1.1L1230.9 27.4L1216.2 56.5L1201.5 85.0L1187.6 111.7L1173.3 137.2L1158.2 159.4L1141.3 177.8L1122.4 191.9L1102.1 201.6L1081.4 207.3L1060.7 209.6L1040.5 209.0L1021.3 206.1L1002.8 200.9L984.1 190.8L966.4 177.2L949.8 161.6L934.5 145.5L921.0 130.3L910.1 117.7L902.0 109.1Z"/><path class="faixa-onda" d="M901.7 109.5L909.5 118.2L920.2 131.1L933.3 146.6L948.4 163.2L964.9 179.3L982.6 193.5L1001.7 204.4L1020.8 210.3L1040.5 213.9L1061.4 215.0L1083.0 213.1L1105.0 207.7L1126.7 197.9L1147.2 183.3L1165.4 164.2L1181.6 141.5L1196.8 115.8L1211.4 89.4L1226.8 61.0L1242.2 32.2L1257.4 4.1L1272.2 -22.6L1287.0 -49.1L1302.1 -76.8L1317.0 -105.9L1331.0 -136.5L1343.7 -168.9L1354.3 -203.2L1362.0 -239.5L1362.9 -282.4L1355.2 -324.2L1343.5 -361.1L1330.8 -394.2L1319.2 -424.2L1310.3 -451.3L1305.2 -475.1L1304.2 -497.2L1308.0 -527.4L1316.5 -564.8L1328.6 -605.1L1342.5 -645.2L1356.6 -682.3L1369.3 -714.1L1378.7 -737.8L1430.2 -717.3L1420.8 -693.4L1408.3 -662.0L1394.6 -626.1L1381.4 -588.0L1370.2 -550.5L1362.6 -517.5L1359.7 -494.5L1360.2 -482.5L1363.8 -466.0L1371.3 -443.3L1382.4 -414.6L1395.7 -379.9L1408.9 -338.2L1418.2 -287.8L1416.6 -235.2L1405.9 -194.1L1392.3 -156.4L1376.6 -121.7L1359.7 -89.7L1342.3 -60.1L1324.9 -32.5L1308.0 -6.8L1291.4 18.8L1274.4 46.0L1257.0 74.1L1239.6 101.9L1223.1 127.6L1205.4 153.8L1186.2 177.9L1163.8 199.1L1138.9 214.9L1113.1 225.0L1087.7 229.8L1063.3 230.4L1040.5 227.7L1019.4 222.4L998.6 214.4L978.2 201.3L960.4 185.2L944.4 167.6L930.1 149.9L917.8 133.5L907.9 119.8L900.7 110.6Z"/><g class="nota" transform="translate(930.2 130.2) scale(0.33)"><path class="haste" d="M12 -4V-46"/><ellipse class="cabeca" rx="15" ry="11" transform="rotate(-22)"/></g><g class="nota" transform="translate(1012.6 168.7) scale(0.62)"><path class="haste" d="M12 -4V-46"/><ellipse class="cabeca" rx="15" ry="11" transform="rotate(-22)"/></g><g class="nota" transform="translate(1101.0 218.6) scale(0.92)"><path class="haste" d="M12 -4V-46"/><ellipse class="cabeca" rx="15" ry="11" transform="rotate(-22)"/></g><g class="nota" transform="translate(1165.6 123.2) scale(1.21)"><path class="haste" d="M12 -4V-46"/><ellipse class="cabeca" rx="15" ry="11" transform="rotate(-22)"/></g><g class="nota" transform="translate(1182.3 -27.9) scale(0.93)"><path class="haste" d="M12 -4V-46"/><ellipse class="cabeca" rx="15" ry="11" transform="rotate(-22)"/></g></g>
+<g transform="translate(86 370) scale(.997)"><g class="tubo"><path transform="translate(0)" d="M21 57A36 36 0 0 1 93 57V213A36 36 0 0 1 21 213Z"/><path transform="translate(132)" d="M21 0V270M21 80V57A36 36 0 0 1 57 21H82"/><path transform="translate(232)" d="M21 57A36 36 0 0 1 93 57V213A36 36 0 0 1 21 213ZM93 0V390"/><path transform="translate(364)" d="M21 0V213A36 36 0 0 0 57 249A36 36 0 0 0 93 213M93 0V270"/><path transform="translate(496)" d="M21 143.1H93V57A36 36 0 0 0 57 21A36 36 0 0 0 21 57V213A36 36 0 0 0 57 249A36 36 0 0 0 93 213V199.8"/><path transform="translate(628)" d="M93 81V57A36 36 0 0 0 57 21A36 36 0 0 0 21 57V97.2C21 140.4 93 129.6 93 172.8V213A36 36 0 0 1 57 249A36 36 0 0 1 21 213V189"/><path transform="translate(760)" d="M31 -88V213A36 36 0 0 0 67 249H88M0 21H88"/><path transform="translate(866)" d="M21 0V270M21 80V57A36 36 0 0 1 57 21H82"/><path transform="translate(966)" d="M21 75.6V57A36 36 0 0 1 57 21A36 36 0 0 1 93 57V270M93 135H57A36 36 0 0 0 21 171V213A36 36 0 0 0 57 249A36 36 0 0 0 93 213"/><path transform="translate(1098)" d="M21 0V270"/><circle class="pingo" cx="1119" cy="-42" r="27"/><path transform="translate(1158)" d="M21 57A36 36 0 0 1 93 57V213A36 36 0 0 1 21 213Z"/></g></g><g class="maestro" transform="translate(769 372) scale(1)">
+<path class="casaca" d="M-26 -104L-32 0H-2L0 -78L10 0H42L30 -12L24 -104Z"/>
+<g><g class="braco-tras"><path class="manga" d="M-20 -170L-64 -184L-76 -228"/><circle class="pele" cx="-77" cy="-234" r="11"/></g>
+<path class="casaca" d="M-36 -187H28L26 -94H-8L-70 -24L-44 -112Z"/>
+<path class="camisa" d="M28 -187V-112L0 -187Z"/>
+<path class="pele" d="M-8 -187V-238H27L43 -212L29 -207V-187Z"/>
+<path class="casaca" d="M2 -200L-20 -194L-18 -210L-40 -212L-25 -227L-42 -241L-21 -245L-24 -264L-3 -255L9 -270L20 -255L36 -257L28 -238L6 -234Z"/>
+<circle class="olho" cx="20" cy="-222" r="3"/>
+<path class="camisa" d="M16 -192L34 -182V-197L16 -186Z"/>
+<path class="manga" d="M12 -170L62 -150L92 -198"/><path class="batuta" d="M86 -188L130 -262"/><circle class="pele" cx="92" cy="-200" r="11"/></g></g></svg><svg class="so-celular" viewBox="0 0 1240 1350" aria-hidden="true">
+<g class="onda" data-c='{"pontos":[[528,402],[680,530],[930,500],[1120,270],[1215,-80],[1225,-480],[1270,-950],[1230,-1500]],"largura":300,"balanco":20,"nota":2,"notas":4,"fim":0.47}'><path class="faixa-onda" d="M530.7 399.1L547.4 412.8L569.6 433.0L596.0 456.2L625.4 478.8L656.1 496.9L685.5 506.9L716.6 509.5L752.7 508.8L790.2 504.2L826.8 495.3L859.8 482.4L886.8 465.8L907.7 445.7L928.6 419.2L949.2 386.8L969.0 349.5L987.8 308.3L1006.4 262.9L1023.1 217.9L1037.9 171.2L1051.6 120.7L1064.1 67.4L1075.3 12.3L1084.9 -43.8L1092.8 -99.6L1096.8 -150.3L1097.1 -202.1L1094.9 -257.4L1091.1 -317.0L1090.9 -381.4L1093.5 -451.0L1098.4 -524.8L1104.9 -598.2L1111.7 -671.0L1117.5 -743.5L1121.2 -816.1L1122.0 -889.1L1118.7 -964.2L1111.0 -1053.9L1100.1 -1153.9L1088.0 -1255.5L1076.2 -1350.9L1066.5 -1432.8L1060.5 -1494.8L1115.8 -1499.3L1121.7 -1439.0L1131.3 -1357.6L1143.1 -1262.3L1155.3 -1160.2L1166.2 -1059.4L1174.1 -968.0L1177.5 -890.0L1176.7 -814.3L1172.8 -739.8L1167.0 -666.1L1160.1 -593.1L1153.7 -520.4L1149.0 -448.3L1146.4 -379.7L1145.8 -315.3L1147.3 -254.6L1147.1 -197.3L1144.1 -142.8L1137.3 -89.3L1127.0 -32.7L1114.9 24.0L1101.3 79.7L1086.3 133.6L1070.1 184.7L1052.8 232.2L1033.6 277.5L1012.8 322.6L991.5 364.2L968.9 402.0L945.2 434.9L920.9 462.1L895.8 482.7L865.1 498.9L829.4 510.7L791.0 518.0L752.0 520.9L715.0 519.9L682.6 515.4L652.1 503.1L621.5 483.3L592.7 459.5L567.1 435.2L545.7 414.3L529.7 400.2Z"/><path class="faixa-onda" d="M529.4 400.5L545.1 414.9L566.2 436.0L591.5 460.6L620.2 484.9L650.8 505.3L681.6 518.3L714.4 523.5L751.8 525.2L791.2 522.8L830.4 516.0L867.0 504.7L898.9 488.7L925.5 467.8L951.1 440.5L975.8 407.3L999.4 369.3L1021.6 327.6L1043.1 282.6L1063.2 237.1L1081.5 189.4L1098.5 138.1L1114.4 84.1L1128.8 28.2L1141.8 -28.7L1152.9 -85.7L1160.7 -140.1L1164.6 -195.7L1165.7 -253.6L1165.0 -314.6L1165.8 -379.1L1168.5 -447.3L1173.1 -518.8L1179.6 -591.2L1186.4 -664.4L1192.3 -738.5L1196.2 -813.7L1197.0 -890.3L1193.6 -969.3L1185.6 -1061.3L1174.6 -1162.5L1162.4 -1264.6L1150.7 -1360.0L1141.1 -1441.1L1135.3 -1500.8L1190.6 -1505.2L1196.2 -1447.2L1205.8 -1366.7L1217.5 -1271.4L1229.8 -1168.8L1240.9 -1066.8L1248.9 -973.1L1252.5 -891.1L1251.7 -811.9L1247.7 -734.7L1241.7 -659.5L1234.8 -586.1L1228.4 -514.4L1223.9 -444.6L1221.3 -377.4L1219.7 -312.9L1218.1 -250.9L1214.6 -190.9L1208.1 -132.6L1197.5 -75.3L1183.8 -17.6L1168.5 39.9L1151.6 96.4L1133.3 151.0L1113.7 202.9L1092.8 251.4L1070.3 297.1L1046.6 341.8L1021.8 384.0L995.5 422.4L967.7 456.2L938.7 484.2L907.9 505.6L872.3 521.1L833.0 531.4L792.0 536.6L751.2 537.3L712.8 533.9L678.7 526.7L646.8 511.6L616.3 489.4L588.3 463.8L563.7 438.3L543.5 416.4L528.4 401.6Z"/><path class="faixa-onda" d="M528.0 402.0L542.9 416.9L562.8 439.1L587.1 465.0L614.9 491.0L645.4 513.8L677.7 529.7L712.2 537.5L751.0 541.5L792.3 541.4L834.0 536.7L874.2 526.9L911.1 511.5L943.3 489.9L973.6 461.7L1002.4 427.8L1029.7 389.1L1055.4 346.9L1079.9 302.2L1103.2 256.4L1125.0 207.6L1145.5 155.5L1164.6 100.7L1182.4 44.1L1198.6 -13.7L1213.1 -71.7L1224.7 -129.9L1232.1 -189.2L1236.5 -249.9L1238.9 -312.3L1240.8 -376.8L1243.4 -443.6L1247.9 -512.9L1254.2 -584.2L1261.1 -657.7L1267.1 -733.4L1271.2 -811.3L1272.0 -891.4L1268.4 -974.4L1260.3 -1068.7L1249.1 -1171.1L1236.8 -1273.7L1225.1 -1369.1L1215.6 -1449.4L1210.0 -1506.8L1265.3 -1511.2L1270.8 -1455.5L1280.2 -1375.8L1291.9 -1280.5L1304.3 -1177.4L1315.5 -1074.2L1323.8 -978.2L1327.5 -892.2L1326.6 -809.5L1322.5 -729.6L1316.4 -652.8L1309.5 -579.1L1303.2 -508.5L1298.8 -440.8L1296.3 -375.1L1293.7 -310.6L1288.8 -247.1L1282.1 -184.4L1272.0 -122.4L1257.7 -61.4L1240.7 -2.5L1222.0 55.8L1201.8 113.0L1180.3 168.3L1157.3 221.1L1132.9 270.6L1107.0 316.8L1080.4 361.1L1052.1 403.8L1022.1 442.9L990.2 477.5L956.5 506.3L920.1 528.4L879.5 543.4L836.6 552.1L793.0 555.2L750.4 553.6L710.6 547.9L674.8 538.1L641.5 520.1L611.1 495.6L583.9 468.2L560.3 441.4L541.2 418.5L527.0 403.1Z"/><path class="faixa-onda" d="M526.6 403.5L540.6 419.0L559.5 442.1L582.7 469.3L609.7 497.2L640.1 522.3L673.8 541.1L710.0 551.5L750.2 557.9L793.3 560.1L837.6 557.5L881.4 549.2L923.2 534.4L961.2 512.0L996.1 483.0L1029.0 448.2L1060.0 408.9L1089.2 366.1L1116.6 321.9L1143.3 275.6L1168.6 225.8L1192.5 172.8L1214.9 117.3L1235.9 60.0L1255.4 1.4L1273.3 -57.7L1288.7 -119.7L1299.6 -182.8L1307.2 -246.2L1312.9 -310.0L1315.8 -374.5L1318.3 -439.9L1322.6 -506.9L1328.9 -577.3L1335.8 -651.1L1342.0 -728.3L1346.1 -808.8L1346.9 -892.5L1343.2 -979.5L1334.9 -1076.1L1323.7 -1179.7L1311.3 -1282.9L1299.6 -1378.2L1290.2 -1457.6L1284.8 -1512.8L1340.1 -1517.2L1345.3 -1463.8L1354.6 -1384.9L1366.4 -1289.6L1378.8 -1186.0L1390.1 -1081.6L1398.6 -983.3L1402.4 -893.4L1401.6 -807.0L1397.3 -724.6L1391.1 -646.2L1384.2 -572.1L1378.0 -502.5L1373.7 -437.1L1371.2 -372.7L1367.6 -308.2L1359.6 -243.4L1349.6 -178.0L1336.0 -112.2L1317.8 -47.4L1297.5 12.6L1275.6 71.7L1252.1 129.6L1227.2 185.7L1200.8 239.3L1172.9 289.8L1143.7 336.4L1114.2 380.4L1082.5 423.6L1048.7 463.4L1012.7 498.8L974.4 528.4L932.2 551.3L886.7 565.7L840.2 572.8L794.1 573.9L749.6 570.0L708.4 561.9L670.9 549.5L636.2 528.5L605.9 501.7L579.4 472.6L557.0 444.4L538.9 420.6L525.6 404.5Z"/><g class="nota" transform="translate(579.1 451.6) scale(0.56)"><path class="haste" d="M12 -4V-46"/><ellipse class="cabeca" rx="15" ry="11" transform="rotate(-22)"/></g><g class="nota" transform="translate(743.1 515.2) scale(1.08)"><path class="haste" d="M12 -4V-46"/><ellipse class="cabeca" rx="15" ry="11" transform="rotate(-22)"/></g><g class="nota" transform="translate(964.9 522.2) scale(1.59)"><path class="haste" d="M12 -4V-46"/><ellipse class="cabeca" rx="15" ry="11" transform="rotate(-22)"/></g><g class="nota" transform="translate(1095.8 305.2) scale(1.64)"><path class="haste" d="M12 -4V-46"/><ellipse class="cabeca" rx="15" ry="11" transform="rotate(-22)"/></g></g>
+<g transform="translate(47 846) scale(.9)"><g class="tubo"><path transform="translate(0)" d="M21 57A36 36 0 0 1 93 57V503A36 36 0 0 1 21 503Z"/><path transform="translate(132)" d="M21 0V560M21 80V57A36 36 0 0 1 57 21H82"/><path transform="translate(232)" d="M21 57A36 36 0 0 1 93 57V503A36 36 0 0 1 21 503ZM93 0V680"/><path transform="translate(364)" d="M21 0V503A36 36 0 0 0 57 539A36 36 0 0 0 93 503M93 0V560"/><path transform="translate(496)" d="M21 296.8H93V57A36 36 0 0 0 57 21A36 36 0 0 0 21 57V503A36 36 0 0 0 57 539A36 36 0 0 0 93 503V414.4"/><path transform="translate(628)" d="M93 168V57A36 36 0 0 0 57 21A36 36 0 0 0 21 57V201.6C21 291.2 93 268.8 93 358.4V503A36 36 0 0 1 57 539A36 36 0 0 1 21 503V392"/><path transform="translate(760)" d="M31 -88V503A36 36 0 0 0 67 539H88M0 21H88"/><path transform="translate(866)" d="M21 0V560M21 80V57A36 36 0 0 1 57 21H82"/><path transform="translate(966)" d="M21 156.8V57A36 36 0 0 1 57 21A36 36 0 0 1 93 57V560M93 280H57A36 36 0 0 0 21 316V503A36 36 0 0 0 57 539A36 36 0 0 0 93 503"/><path transform="translate(1098)" d="M21 0V560"/><circle class="pingo" cx="1119" cy="-42" r="27"/><path transform="translate(1158)" d="M21 57A36 36 0 0 1 93 57V503A36 36 0 0 1 21 503Z"/></g></g><g class="maestro" transform="translate(307 848) scale(1.7)">
+<path class="casaca" d="M-26 -104L-32 0H-2L0 -78L10 0H42L30 -12L24 -104Z"/>
+<g><g class="braco-tras"><path class="manga" d="M-20 -170L-64 -184L-76 -228"/><circle class="pele" cx="-77" cy="-234" r="11"/></g>
+<path class="casaca" d="M-36 -187H28L26 -94H-8L-70 -24L-44 -112Z"/>
+<path class="camisa" d="M28 -187V-112L0 -187Z"/>
+<path class="pele" d="M-8 -187V-238H27L43 -212L29 -207V-187Z"/>
+<path class="casaca" d="M2 -200L-20 -194L-18 -210L-40 -212L-25 -227L-42 -241L-21 -245L-24 -264L-3 -255L9 -270L20 -255L36 -257L28 -238L6 -234Z"/>
+<circle class="olho" cx="20" cy="-222" r="3"/>
+<path class="camisa" d="M16 -192L34 -182V-197L16 -186Z"/>
+<path class="manga" d="M12 -170L62 -150L92 -198"/><path class="batuta" d="M86 -188L130 -262"/><circle class="pele" cx="92" cy="-200" r="11"/></g></g></svg>
+<button class="quieto" id="pausa" type="button">Pausar</button></div>
+</div></section>
 
-<header class="nav">
-  <div class="nav__bar stock">
-    <a class="mark" href="#" aria-label="Orquestraio, início">
-      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
-      Orquestraio
-    </a>
-    <nav class="nav__links" aria-label="Principal">
-      <a href="#caminho">Como funciona</a>
-      <a href="#vantagens">Vantagens</a>
-      <a href="#perguntas">Dúvidas</a>
-      <a href="https://docs.orquestraio.com">Documentação</a>
-    </nav>
-    <details class="nav__menu">
-      <summary>Menu</summary>
-      <div class="nav__panel stock">
-        <a href="#caminho">Como funciona</a>
-        <a href="#vantagens">Vantagens</a>
-        <a href="#perguntas">Dúvidas</a>
-        <a href="https://docs.orquestraio.com">Documentação</a>
-        <a class="btn btn--ink nav__cta" href="mailto:contato@orquestraio.com?subject=Quero%20acompanhar%20o%20Orquestraio">Quero acompanhar</a>
-      </div>
-    </details>
-    <a class="btn btn--ink btn--sm" href="mailto:contato@orquestraio.com?subject=Quero%20acompanhar%20o%20Orquestraio&amp;body=Ol%C3%A1!%20Quero%20acompanhar%20o%20lan%C3%A7amento%20do%20Orquestraio.%0A%0ANome%3A%0AEmpresa%3A%0AO%20que%20voc%C3%AAs%20vendem%3A%0AComo%20recebem%20pagamentos%20hoje%20(Mercado%20Pago%2C%20Stripe%2C%20PayPal...)%3A%0A">Quero acompanhar</a>
-  </div>
-</header>
+<section class="ato latao meio" id="filme">
+<video muted playsinline preload="auto" tabindex="-1" aria-label="Uma mão toca em Pagar no celular e a venda salta para fora como uma nota musical." data-nome="compra"></video>
+<picture><source media="(max-width: 860px)" srcset="filme/compra-alto.jpg"><img src="filme/compra-largo.jpg" alt="Uma mão toca em Pagar no celular e a venda salta para fora como uma nota musical." width="1920" height="1080"></picture>
+<div class="ato-fala"><h2>Um cliente paga R$ 90 no PIX</h2><p class="texto">É o pedido 1045. A sua regra manda para o Mercado Pago.</p></div></section><section class="ato rosa baixo">
+<video muted playsinline preload="auto" tabindex="-1" aria-label="A nota para numa linha pontilhada; a placa do Mercado Pago está caída no chão." data-nome="queda"></video>
+<picture><source media="(max-width: 860px)" srcset="filme/queda-alto.jpg"><img src="filme/queda-largo.jpg" alt="A nota para numa linha pontilhada; a placa do Mercado Pago está caída no chão." width="1920" height="1080"></picture>
+<div class="ato-fala"><h2>O Mercado Pago cai no meio da venda</h2><p class="texto">O maestro segura o pedido e confere: nada foi cobrado.</p></div></section><section class="ato latao baixo direita">
+<video muted playsinline preload="auto" tabindex="-1" aria-label="O maestro aponta e a nota pula para a linha do AbacatePay." data-nome="troca"></video>
+<picture><source media="(max-width: 860px)" srcset="filme/troca-alto.jpg"><img src="filme/troca-largo.jpg" alt="O maestro aponta e a nota pula para a linha do AbacatePay." width="1920" height="1080"></picture>
+<div class="ato-fala"><h2>O AbacatePay assume a mesma venda</h2><p class="texto">Só troca porque nada tinha sido cobrado.</p></div></section><section class="ato garrafa meio">
+<video muted playsinline preload="auto" tabindex="-1" aria-label="O celular mostra Pago, uma vez só." data-nome="pago"></video>
+<picture><source media="(max-width: 860px)" srcset="filme/pago-alto.jpg"><img src="filme/pago-largo.jpg" alt="O celular mostra Pago, uma vez só." width="1920" height="1080"></picture>
+<div class="ato-fala"><h2>O cliente paga uma vez só</h2><p class="texto">E nem percebe que algo caiu.</p></div></section>
 
-<main id="main">
-
-<section class="hero" aria-labelledby="hero-h">
-  <div class="container">
-    <div class="hero__grid">
-      <div class="hero__text">
-        <h1 id="hero-h">Cada pagamento no provedor certo.</h1>
-        <p class="lead">Se um provedor cair, a venda segue por outro. Conecte uma vez.</p>
-        <div class="actions">
-          <a class="btn btn--ink" href="mailto:contato@orquestraio.com?subject=Quero%20acompanhar%20o%20Orquestraio&amp;body=Ol%C3%A1!%20Quero%20acompanhar%20o%20lan%C3%A7amento%20do%20Orquestraio.%0A%0ANome%3A%0AEmpresa%3A%0AO%20que%20voc%C3%AAs%20vendem%3A%0AComo%20recebem%20pagamentos%20hoje%20(Mercado%20Pago%2C%20Stripe%2C%20PayPal...)%3A%0A">Quero acompanhar</a>
-          <a class="btn btn--quiet" href="#caminho">Ver o caminho de uma venda</a>
-        </div>
-      </div>
-
-      <!-- Painel ILUSTRATIVO: o painel do produto ainda não existe. Quando houver um print real,
-           basta colocar um <img> dentro deste data-slot (base.css esconde o resto). Os pedidos 1042-1045
-           são os mesmos do mapa "Três caminhos e um plano B". -->
-      <div class="scene" data-slot="hero" data-kind="mock" data-alt="Painel ilustrativo de vendas, com o provedor usado em cada venda. Trocar por um print real quando o painel existir.">
-        <div class="dash stock" role="img" aria-label="Exemplo ilustrativo de painel: quatro vendas aprovadas. Uma delas foi desviada do Mercado Pago, que estava fora do ar, para o AbacatePay.">
-          <header class="dash__head">
-            <div>
-              <p class="dash__title">Vendas de hoje</p>
-              <p class="dash__shop">Loja Exemplo</p>
-            </div>
-            <p class="dash__total"><span>Recebido hoje</span><b class="fig">R$ 6.280,00</b></p>
-          </header>
-          <ul class="dash__provs">
-            <li class="is-down"><i></i>Mercado Pago<small>fora do ar</small></li>
-            <li><i></i>Stripe</li>
-            <li><i></i>PayPal</li>
-            <li><i></i>AbacatePay</li>
-          </ul>
-          <ol class="dash__rows">
-            <li class="dash__row dash__row--rerouted" style="--i:3">
-              <span class="dash__no fig">#1045</span>
-              <span class="dash__sale"><b class="fig">R$ 90,00</b><span>PIX</span></span>
-              <span class="dash__to">AbacatePay<small>desviada do Mercado Pago</small></span>
-              <span class="dash__ok">Aprovado</span>
-            </li>
-            <li class="dash__row" style="--i:2">
-              <span class="dash__no fig">#1044</span>
-              <span class="dash__sale"><b class="fig">US$ 120,00</b><span>Cartão</span></span>
-              <span class="dash__to">PayPal</span>
-              <span class="dash__ok">Aprovado</span>
-            </li>
-            <li class="dash__row" style="--i:1">
-              <span class="dash__no fig">#1043</span>
-              <span class="dash__sale"><b class="fig">US$ 30,00</b><span>Cartão</span></span>
-              <span class="dash__to">Stripe</span>
-              <span class="dash__ok">Aprovado</span>
-            </li>
-            <li class="dash__row" style="--i:0">
-              <span class="dash__no fig">#1042</span>
-              <span class="dash__sale"><b class="fig">R$ 150,00</b><span>PIX</span></span>
-              <span class="dash__to">Mercado Pago</span>
-              <span class="dash__ok">Aprovado</span>
-            </li>
-          </ol>
-        </div>
-        <aside class="note stock">
-          <strong>E se um provedor cair?</strong>
-          <p>A venda segue por outro, sem você fazer nada.</p>
-        </aside>
-      </div>
-    </div>
-  </div>
+<section class="pastas" id="painel"><div class="campo garrafa pastas-capa"><h2>Quatro provedores, um painel</h2></div>
+<article class="pasta claro" style="--k:0"><div class="pasta-dentro"><div class="pasta-fala"><h3>Vendas</h3><p>Toda venda cai na mesma lista, venha de onde vier.</p></div><div class="tela" role="img" aria-label="Tela Vendas: lista com o pedido 1045 no topo e a divisão das vendas por provedor">
+<div class="tela-topo"><strong>Vendas de hoje</strong><span class="ficha cheia">Todas</span><span class="ficha">PIX</span><span class="ficha">Cartão</span></div>
+<div class="tela-corpo dividida"><ul class="lista"><li class="nova"><b>1045</b><span class="hora">10:42</span><span>R$ 90,00</span><span class="forma">PIX</span><span>AbacatePay</span><span class="sit">Pela reserva</span></li><li><b>1044</b><span class="hora">10:39</span><span>US$ 120,00</span><span class="forma">Cartão</span><span>PayPal</span><span class="sit">Aprovada</span></li><li><b>1043</b><span class="hora">10:31</span><span>US$ 30,00</span><span class="forma">Cartão</span><span>Stripe</span><span class="sit">Aprovada</span></li><li><b>1042</b><span class="hora">10:28</span><span>R$ 150,00</span><span class="forma">PIX</span><span>Mercado Pago</span><span class="sit">Aprovada</span></li><li><b>1041</b><span class="hora">10:20</span><span>R$ 60,00</span><span class="forma">PIX</span><span>Mercado Pago</span><span class="sit">Aprovada</span></li></ul>
+<div class="partes"><p>Por provedor</p><div><span>Mercado Pago</span><i style="--l:100%"></i><b>2</b></div><div><span>Stripe</span><i style="--l:50%"></i><b>1</b></div><div><span>PayPal</span><i style="--l:50%"></i><b>1</b></div><div><span>AbacatePay</span><i style="--l:50%"></i><b>1</b></div></div></div></div></div></article>
+<article class="pasta rosa" style="--k:1"><div class="pasta-dentro"><div class="pasta-fala"><h3>Pedido</h3><p>Abra uma venda e leia o que aconteceu, segundo a segundo.</p></div><div class="tela" role="img" aria-label="Tela Pedido 1045: valor, tentativas e a história do pagamento segundo a segundo">
+<div class="tela-topo"><strong>Pedido 1045</strong><span class="ficha cheia">Aprovado</span></div>
+<div class="tela-corpo dividida"><ol class="historia"><li class=""><span class="hora">10:42:01</span><strong>Pedido recebido</strong><span>PIX, regra do real</span></li><li class="caiu"><span class="hora">10:42:02</span><strong>Mercado Pago fora do ar</strong><span>A cobrança não saiu</span></li><li class="pausa"><span class="hora">10:42:02</span><strong>Nada foi cobrado</strong><span>Pode trocar</span></li><li class="chegou"><span class="hora">10:42:03</span><strong>AbacatePay aprovou</strong><span>Pela reserva</span></li></ol>
+<dl class="ficha-pedido"><div><dt>Valor</dt><dd>R$ 90</dd></div><div><dt>Tentativas</dt><dd>2</dd></div><div><dt>Cobranças</dt><dd>1</dd></div></dl></div></div></div></article>
+<article class="pasta latao" style="--k:2"><div class="pasta-dentro"><div class="pasta-fala"><h3>Regras</h3><p>Escreva quem recebe cada venda e quem entra se ele cair.</p></div><div class="tela" role="img" aria-label="Tela Regras: cada condição aponta um provedor principal e um reserva">
+<div class="tela-topo"><strong>Regras</strong><span class="ficha amarela">Nova regra</span></div>
+<div class="tela-corpo"><div class="legenda"><span>Quando a venda for</span><span>Vai para, com reserva em</span></div><ul class="regras"><li><span>PIX em real</span><span class="rota"><b class="ficha cheia">Mercado Pago</b><i></i><b class="ficha reserva">AbacatePay</b></span></li><li><span>Cartão em dólar, até US$ 50</span><span class="rota"><b class="ficha cheia">Stripe</b><i></i><b class="ficha reserva">PayPal</b></span></li><li><span>Cartão em dólar, acima disso</span><span class="rota"><b class="ficha cheia">PayPal</b><i></i><b class="ficha reserva">Stripe</b></span></li></ul></div></div></div></article>
 </section>
 
-<section class="strip" aria-label="Provedores de pagamento compatíveis">
-  <div class="container">
-    <div class="strip__row">
-      <p class="strip__lead">Conecta com</p>
-      <ul class="strip__list">
-        <li>Mercado Pago</li>
-        <li>Stripe</li>
-        <li>PayPal</li>
-        <li>AbacatePay</li>
-        <li>e outros</li>
-      </ul>
-    </div>
-  </div>
-</section>
+<section class="campo garrafa" id="regras"><div class="duas"><div><h2>Você escreve a regra, ele não desafina</h2><p class="texto">Moeda, forma de pagamento e valor decidem quem recebe cada venda no cartão.</p>
+<div class="moedas" role="radiogroup" aria-label="Moeda"><label><input type="radio" name="moeda" id="dolar" checked><span>Dólar</span></label><label><input type="radio" name="moeda" id="real"><span>Real</span></label></div>
+<output class="valor" id="valor" for="faixa">US$ 30,00</output><input type="range" id="faixa" min="5" max="150" step="5" value="30" aria-label="Valor da venda"><p id="destino" role="status">Vai para a Stripe.</p></div>
+<div class="tubos" aria-hidden="true"><div>Mercado Pago</div><div class="soa">Stripe</div><div>PayPal</div><div>AbacatePay</div></div></div></section>
 
-<section class="route" id="caminho" aria-labelledby="route-h">
-  <div class="container">
-    <div class="route__head grid12">
-      <h2 id="route-h">Três caminhos e um plano B.</h2>
-      <p class="lead">O Orquestraio olha a moeda, a forma de pagamento e o valor.</p>
-    </div>
-    <div class="route__grid grid12">
-      <figure class="map desk" data-map data-active="1" aria-label="Diagrama: a venda entra no Orquestraio, que a envia a um dos provedores. O texto ao lado descreve cada caminho.">
-        <div class="map__sales">
-          <article class="sale stock" data-sale="1">
-            <p class="sale__no">Pedido 1042</p>
-            <p class="sale__val fig">R$ 150,00</p>
-            <p class="sale__how">PIX, em reais</p>
-            <span class="pressed">Aprovado</span>
-          </article>
-          <article class="sale stock" data-sale="2">
-            <p class="sale__no">Pedido 1043</p>
-            <p class="sale__val fig">US$ 30,00</p>
-            <p class="sale__how">Cartão, em dólar</p>
-            <span class="pressed">Aprovado</span>
-          </article>
-          <article class="sale stock" data-sale="3">
-            <p class="sale__no">Pedido 1044</p>
-            <p class="sale__val fig">US$ 120,00</p>
-            <p class="sale__how">Cartão, em dólar</p>
-            <span class="pressed">Aprovado</span>
-          </article>
-          <article class="sale stock" data-sale="4">
-            <p class="sale__no">Pedido 1045</p>
-            <p class="sale__val fig">R$ 90,00</p>
-            <p class="sale__how">PIX, em reais</p>
-            <span class="pressed">Aprovado</span>
-          </article>
-        </div>
-        <div class="hub"><strong>Orquestraio</strong><span>escolhe o provedor</span></div>
-        <ul class="providers">
-          <li class="prov stock prov--down" data-provider="1">Mercado Pago<small>fora do ar</small></li>
-          <li class="prov stock" data-provider="2">Stripe</li>
-          <li class="prov stock" data-provider="3">PayPal</li>
-          <li class="prov stock" data-provider="4">AbacatePay</li>
-        </ul>
-      </figure>
-      <div class="route__panels">
-        <div class="panel" data-step="1">
-          <div class="mini" aria-hidden="true"><span class="mini__sale stock"><b class="fig">R$ 150,00</b><i>PIX</i></span><span class="mini__hub">Orquestraio</span><span class="mini__prov stock">Mercado Pago</span></div>
-          <h3>Reais vão para o Mercado Pago</h3>
-          <p>Em reais, por PIX, boleto ou cartão.</p>
-        </div>
-        <div class="panel" data-step="2">
-          <div class="mini" aria-hidden="true"><span class="mini__sale stock"><b class="fig">US$ 30,00</b><i>Cartão</i></span><span class="mini__hub">Orquestraio</span><span class="mini__prov stock">Stripe</span></div>
-          <h3>Valores menores vão para o Stripe</h3>
-          <p>Cartão abaixo de 50 dólares ou euros.</p>
-        </div>
-        <div class="panel" data-step="3">
-          <div class="mini" aria-hidden="true"><span class="mini__sale stock"><b class="fig">US$ 120,00</b><i>Cartão</i></span><span class="mini__hub">Orquestraio</span><span class="mini__prov stock">PayPal</span></div>
-          <h3>Valores maiores vão para o PayPal</h3>
-          <p>Cartão a partir de 50 dólares ou euros.</p>
-        </div>
-        <div class="panel" data-step="4">
-          <div class="mini" aria-hidden="true"><span class="mini__sale stock"><b class="fig">R$ 90,00</b><i>PIX</i></span><span class="mini__hub">Orquestraio</span><span class="mini__prov stock">Outro provedor</span></div>
-          <h3>Se um provedor cair, a venda segue</h3>
-          <p>Mercado Pago fora do ar? O PIX segue por outro provedor.</p>
-        </div>
-      </div>
-      <p class="route__note">Outros casos vão para o Stripe. Seu time pode escolher o provedor de uma venda.</p>
-    </div>
-  </div>
-</section>
+<section class="campo rosa"><div class="duas bis"><svg class="ecos" viewBox="0 0 700 680" role="img" aria-label="Uma cobrança de R$ 150,00 no centro; cada reenvio vira um eco em volta."><circle class="eco" cx="350" cy="340" r="232"/><circle class="eco apagado" cx="350" cy="340" r="252"/><circle class="eco apagado" cx="350" cy="340" r="272"/><circle class="eco apagado" cx="350" cy="340" r="292"/><circle class="eco apagado" cx="350" cy="340" r="312"/><circle class="eco apagado" cx="350" cy="340" r="332"/><circle class="cheio" cx="350" cy="340" r="212"/><text x="350" y="386">R$ 150</text></svg>
+<div><h2>Pedido de bis não cobra de novo</h2><p class="texto">Se o seu sistema repetir o pedido 1042, recebe a resposta que já existe.</p><dl class="conta"><div><dt>Envios</dt><dd id="envios" aria-live="polite">2</dd></div><div><dt>Cobranças</dt><dd>1</dd></div></dl><button class="botao" id="denovo" type="button">Enviar de novo</button></div></div></section>
 
-<section class="ops" id="vantagens" aria-labelledby="ops-h">
-  <div class="container">
-    <div class="ops__grid grid12">
-      <div class="ops__head">
-        <h2 id="ops-h">Não para, não cobra duas vezes.</h2>
-        <p class="lead">Quatro vantagens para a sua operação.</p>
-      </div>
-      <ul class="cards">
-        <li class="card stock">
-          <h3>Provedor fora do ar não para a venda</h3>
-          <p>Se um cair, o Orquestraio manda a venda para outro.</p>
-        </li>
-        <li class="card stock">
-          <h3>Pedido repetido não vira cobrança duplicada</h3>
-          <p>O mesmo pedido, enviado de novo, recebe a resposta anterior.</p>
-        </li>
-        <li class="card stock">
-          <h3>Novos provedores sem refazer nada</h3>
-          <p>Mercado Pago, Stripe, PayPal, AbacatePay e outros, pela mesma conexão.</p>
-        </li>
-        <li class="card stock">
-          <h3>Chaves e dados protegidos</h3>
-          <p>Chaves criptografadas e dados sensíveis mascarados nos registros.</p>
-        </li>
-      </ul>
-    </div>
-  </div>
-</section>
-
-<section class="inside" id="por-dentro" aria-labelledby="inside-h">
-  <div class="container">
-    <div class="inside__head grid12">
-      <h2 id="inside-h">Veja cada venda por dentro.</h2>
-      <p class="lead">Acompanhe o que entrou, por onde passou e o que o Orquestraio fez quando algo falhou.</p>
-    </div>
-
-    <!-- Telas ILUSTRATIVAS: o painel do produto ainda não existe. Os SVGs ficam em screens/ e são gerados
-         com as cores da landing. Quando houver prints reais, troque o data= de cada <object> por uma <img>. -->
-    <article class="feature">
-      <figure class="shot">
-        <object data="screens/vendas.svg" type="image/svg+xml" aria-label="Exemplo ilustrativo de tela com a lista de vendas do dia, o provedor de cada uma e uma venda desviada do Mercado Pago.">
-          <img src="screens/vendas.svg" alt="Exemplo ilustrativo de tela com a lista de vendas do dia, o provedor de cada uma e uma venda desviada do Mercado Pago.">
-        </object>
-      </figure>
-      <div class="feature__text">
-        <h3>Todas as vendas num só lugar</h3>
-        <p>Veja o que entrou, por qual forma de pagamento e em qual provedor, sem abrir um painel por provedor.</p>
-        <ul class="feature__list">
-          <li>Busca por pedido, cliente ou valor</li>
-          <li>Filtro por provedor e forma de pagamento</li>
-          <li>Vendas desviadas em destaque</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="feature feature--flip">
-      <figure class="shot">
-        <object data="screens/venda.svg" type="image/svg+xml" aria-label="Exemplo ilustrativo de tela com o passo a passo de uma venda: o Mercado Pago não respondeu, a venda foi enviada ao AbacatePay e aprovada, e cobrada uma só vez.">
-          <img src="screens/venda.svg" alt="Exemplo ilustrativo de tela com o passo a passo de uma venda: o Mercado Pago não respondeu, a venda foi enviada ao AbacatePay e aprovada, e cobrada uma só vez.">
-        </object>
-      </figure>
-      <div class="feature__text">
-        <h3>Entenda o que aconteceu em cada venda</h3>
-        <p>Cada tentativa fica em ordem: qual provedor foi escolhido, o que ele respondeu e onde a venda foi aprovada.</p>
-        <ul class="feature__list">
-          <li>Histórico passo a passo</li>
-          <li>Pedido repetido cobrado uma só vez</li>
-          <li>Resposta igual à que o seu sistema recebe</li>
-        </ul>
-      </div>
-    </article>
-
-    <article class="feature">
-      <figure class="shot">
-        <object data="screens/regras.svg" type="image/svg+xml" aria-label="Exemplo ilustrativo de tela com as regras que escolhem o provedor de cada venda, a ordem de reserva e os provedores conectados.">
-          <img src="screens/regras.svg" alt="Exemplo ilustrativo de tela com as regras que escolhem o provedor de cada venda, a ordem de reserva e os provedores conectados.">
-        </object>
-      </figure>
-      <div class="feature__text">
-        <h3>Você decide para onde cada venda vai</h3>
-        <p>Defina a regra por moeda, forma de pagamento e valor, e a ordem de reserva para quando um provedor falhar.</p>
-        <ul class="feature__list">
-          <li>Regras por moeda, forma e valor</li>
-          <li>Ordem de reserva entre provedores</li>
-          <li>Chaves guardadas com criptografia</li>
-        </ul>
-      </div>
-    </article>
-  </div>
-</section>
-
-<section class="integ" id="integracao" aria-labelledby="integ-h">
-  <div class="container">
-    <div class="integ__grid grid12">
-      <div class="integ__text">
-        <h2 id="integ-h">Seu time de tecnologia integra uma vez</h2>
-        <p class="lead">Esta parte é para quem programa.</p>
-        <a class="btn btn--quiet" href="https://docs.orquestraio.com">Ler a documentação</a>
-      </div>
-      <div class="integ__code switch" data-switch>
-        <div class="seg" role="tablist" aria-label="Envio e resposta">
-          <button type="button" role="tab" id="tab-req" aria-selected="true" aria-controls="pane-req">Envio</button>
-          <button type="button" role="tab" id="tab-res" aria-selected="false" aria-controls="pane-res" tabindex="-1">Resposta</button>
-        </div>
-        <figure class="code stock" role="tabpanel" id="pane-req" aria-labelledby="tab-req">
-          <pre tabindex="0" aria-label="Exemplo do que o seu sistema envia para criar um pagamento"><code>POST /v1/payments
+<section class="campo garrafa"><div class="duas"><div><h2>Seu time ensaia uma integração só</h2><p class="texto">Trocar de provedor depois não mexe no código da loja.</p><a class="botao" href="https://docs.orquestraio.com">Ler a documentação</a></div>
+<pre tabindex="0" aria-label="Exemplo de chamada"><code>POST /v1/payments
 x-api-key: sua-chave
-Content-Type: application/json
 
 {
-  <b>"idempotencyKey"</b>: "pedido-1042",
-  <b>"amount"</b>: 150.00,
-  <b>"currency"</b>: "BRL",
-  <b>"paymentMethodRequest"</b>: { "type": "pix", "token": null },
-  <b>"customer"</b>: {
-    "id": "cliente-123",
-    "email": "cliente@exemplo.com",
-    "document": "00000000000"
-  }
-}</code></pre>
-        </figure>
-        <figure class="code stock" role="tabpanel" id="pane-res" aria-labelledby="tab-res">
-          <pre tabindex="0" aria-label="Exemplo da resposta de um pagamento aprovado"><code>201 Created
+  "idempotencyKey": "pedido-1042",
+  "amount": 150.00,
+  "currency": "BRL",
+  "paymentMethodRequest": { "type": "pix" },
+  "customer": { "id": "cliente-123" }
+}</code></pre></div></section>
 
-{
-  <b>"paymentId"</b>: "f9e8d7c6-0000-0000-0000-000000000000",
-  <b>"status"</b>: "APPROVED",
-  <b>"amount"</b>: 150.00,
-  <b>"currency"</b>: "BRL",
-  <b>"details"</b>: { "provider": "MERCADO_PAGO", "transactionId": "mp_1234567890" },
-  <b>"createdAt"</b>: "2026-06-13T10:30:00"
-}</code></pre>
-        </figure>
-      </div>
-    </div>
-  </div>
-</section>
+<section class="campo claro" id="duvidas"><div><h2>Antes de abrir a cortina</h2><dl class="duvidas">
+<div><dt>Preciso trocar minhas contas?</dt><dd>Não. As contas nos provedores continuam suas.</dd></div>
+<div><dt>Quanto custa?</dt><dd>O preço ainda não foi definido. Quem acompanha fica sabendo quando abrir.</dd></div>
+<div><dt>Onde ficam minhas chaves?</dt><dd>Criptografadas. Dados sensíveis aparecem mascarados nos registros.</dd></div>
+<div><dt>E se não der para saber se cobrou?</dt><dd>A venda não troca de provedor. É assim que ninguém paga duas vezes.</dd></div></dl></div></section>
 
-<section class="faq" id="perguntas" aria-labelledby="faq-h">
-  <div class="container">
-    <div class="faq__grid grid12">
-      <div class="faq__head">
-        <h2 id="faq-h">Dúvidas frequentes</h2>
-      </div>
-      <div class="faq__list">
-        <details>
-          <summary><h3>Preciso trocar minhas contas?</h3></summary>
-          <p>Não. Você mantém suas contas nos provedores, e nós guardamos as chaves criptografadas.</p>
-        </details>
-        <details>
-          <summary><h3>Quanto custa?</h3></summary>
-          <p>Ainda não há preço definido. Escreva para acompanhar e avisamos quando abrir.</p>
-        </details>
-        <details>
-          <summary><h3>É seguro?</h3></summary>
-          <p>As chaves ficam criptografadas e os dados sensíveis, mascarados nos registros.</p>
-        </details>
-        <details>
-          <summary><h3>E se um provedor sair do ar?</h3></summary>
-          <p>A venda segue por outro provedor.</p>
-        </details>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="close" id="acesso" aria-labelledby="close-h">
-  <div class="container">
-    <div class="close__grid">
-      <div class="close__text">
-        <h2 id="close-h">Quer ser avisado quando abrir?</h2>
-        <p class="lead">Conte o que vocês vendem. Respondemos por e-mail.</p>
-      </div>
-      <div class="close__card">
-        <p>Escreva para contato@orquestraio.com</p>
-        <a class="btn btn--ink" href="mailto:contato@orquestraio.com?subject=Quero%20acompanhar%20o%20Orquestraio&amp;body=Ol%C3%A1!%20Quero%20acompanhar%20o%20lan%C3%A7amento%20do%20Orquestraio.%0A%0ANome%3A%0AEmpresa%3A%0AO%20que%20voc%C3%AAs%20vendem%3A%0AComo%20recebem%20pagamentos%20hoje%20(Mercado%20Pago%2C%20Stripe%2C%20PayPal...)%3A%0A">Quero acompanhar</a>
-      </div>
-    </div>
-  </div>
-</section>
-
-</main>
-
-<footer class="foot">
-  <div class="container">
-    <div class="foot__grid">
-      <div class="foot__brand">
-        <a class="mark" href="#" aria-label="Orquestraio, início">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M9 3v14M9 3H5M9 3h4M15 3v14M15 3h4"/></svg>
-          Orquestraio
-        </a>
-        <p>Um só lugar para receber por vários provedores de pagamento.</p>
-      </div>
-      <nav aria-label="Produto">
-        <p class="foot__h">Produto</p>
-        <a href="#caminho">Como funciona</a>
-        <a href="#vantagens">Vantagens</a>
-        <a href="#perguntas">Dúvidas</a>
-      </nav>
-      <nav aria-label="Para quem integra">
-        <p class="foot__h">Para quem integra</p>
-        <a href="https://docs.orquestraio.com">Documentação</a>
-        <a href="https://docs.orquestraio.com/quickstart.html">Primeiros passos</a>
-        <a href="https://docs.orquestraio.com/referencia-api.html">Referência da API</a>
-        <a href="https://docs.orquestraio.com/changelog.html">Changelog</a>
-      </nav>
-    </div>
-    <p class="foot__legal">© 2026 Orquestraio</p>
-  </div>
-</footer>
-
-<script src="vendor/gsap.min.js"></script>
-<script src="vendor/ScrollTrigger.min.js"></script>
-<script>
-/* Static fallback for the route map: swaps data-active as each step passes.
-   Skipped while the scroll-driven version below is running (.is-anim). */
-(function () {
-  var map = document.querySelector('[data-map]');
-  var panels = document.querySelectorAll('[data-step]');
-  if (!map || !panels.length || !('IntersectionObserver' in window)) return;
-  var wide = window.matchMedia('(min-width: 60.0625rem)');
-  var io = new IntersectionObserver(function (entries) {
-    if (!wide.matches || map.classList.contains('is-anim')) return;
-    entries.forEach(function (e) { if (e.isIntersecting) map.setAttribute('data-active', e.target.getAttribute('data-step')); });
-  }, { rootMargin: '-45% 0px -45% 0px' });
-  panels.forEach(function (p) { io.observe(p); });
-})();
-/* Scroll-driven route map (GSAP + ScrollTrigger). One scrubbed timeline, one unit per step:
-   sale enters -> line to the hub -> hub pulses -> line to the provider -> provider lights up -> stamp.
-   Step 4 tries Mercado Pago first, marks it down, then reroutes to AbacatePay. */
-(function () {
-  var map = document.querySelector('[data-map]');
-  var wrap = document.querySelector('.route__panels');
-  if (!map || !wrap || !window.gsap || !window.ScrollTrigger) return;
-  gsap.registerPlugin(ScrollTrigger);
-
-  gsap.matchMedia().add('(min-width: 60.0625rem) and (prefers-reduced-motion: no-preference)', function () {
-    var NS = 'http://www.w3.org/2000/svg';
-    var hub = map.querySelector('.hub');
-    var list = map.querySelector('.providers');
-    var salesBox = map.querySelector('.map__sales');
-    var sales = gsap.utils.toArray('[data-sale]', map);
-    var provs = gsap.utils.toArray('[data-provider]', map);
-    var stamps = sales.map(function (s) { return s.querySelector('.pressed'); });
-    var downNote = provs[0].querySelector('small');
-    var prevActive = map.getAttribute('data-active');
-
-    /* wires: a quiet base layer, an ink layer that gets drawn, and one red wire for the failed attempt */
-    var svg = document.createElementNS(NS, 'svg');
-    svg.setAttribute('class', 'map__wires');
-    svg.setAttribute('aria-hidden', 'true');
-    svg.setAttribute('focusable', 'false');
-    function wire(cls) {
-      var p = document.createElementNS(NS, 'path');
-      p.setAttribute('class', cls);
-      p.setAttribute('pathLength', '1');
-      svg.appendChild(p);
-      return p;
-    }
-    var baseA = wire('wire');
-    var baseB = provs.map(function () { return wire('wire'); });
-    var inkA = wire('wire wire--ink');
-    var inkB = provs.map(function () { return wire('wire wire--ink'); });
-    var fail = wire('wire wire--fail');
-    map.insertBefore(svg, map.firstChild);
-    map.removeAttribute('data-active');
-    map.classList.add('is-anim');
-
-    /* coordinates come from the laid-out boxes (offset*, immune to transforms), so the wires
-       always meet the cards, whatever the font or the width */
-    function layout() {
-      var y = hub.offsetTop + hub.offsetHeight / 2;
-      var salesRight = salesBox.offsetLeft + salesBox.offsetWidth;
-      var hubLeft = hub.offsetLeft;
-      var hubRight = hubLeft + hub.offsetWidth;
-      var listLeft = list.offsetLeft;
-      var railX = (hubRight + listLeft) / 2;
-      var a = 'M' + salesRight + ' ' + y + 'H' + hubLeft;
-      svg.setAttribute('viewBox', '0 0 ' + map.clientWidth + ' ' + map.clientHeight);
-      baseA.setAttribute('d', a);
-      inkA.setAttribute('d', a);
-      provs.forEach(function (p, j) {
-        var py = list.offsetTop + p.offsetTop + p.offsetHeight / 2;
-        var d = 'M' + hubRight + ' ' + y + 'H' + railX + 'V' + py + 'H' + listLeft;
-        baseB[j].setAttribute('d', d);
-        inkB[j].setAttribute('d', d);
-        if (j === 0) fail.setAttribute('d', d);
-      });
-    }
-    layout();
-    ScrollTrigger.addEventListener('refreshInit', layout);
-    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { layout(); ScrollTrigger.refresh(); });
-
-    /* start state: nothing sold yet, wires undrawn, providers dim */
-    gsap.set(sales, { autoAlpha: 0 });
-    gsap.set(stamps, { autoAlpha: 0 });
-    gsap.set([inkA].concat(inkB), { strokeDashoffset: 1 });
-    gsap.set(fail, { strokeDashoffset: 0, opacity: 0 });
-    gsap.set(provs, { '--on': 0, '--down': 0 });
-    gsap.set(downNote, { height: 0, opacity: 0 });
-
-    /* ~70% of the way down the viewport a step starts; its text panel is centred at about +0.8 of its unit */
-    var tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: wrap, start: 'top 70%', end: 'bottom 70%', scrub: 0.5, invalidateOnRefresh: true }
-    });
-    function seg(target, from, to, at, dur, ease) {
-      to.duration = dur;
-      to.ease = ease || 'none';
-      to.immediateRender = false;
-      tl.fromTo(target, from, to, at);
-    }
-    function pulse(at) {
-      seg(hub, { scale: 1 }, { scale: 1.05 }, at, 0.04, 'power1.out');
-      seg(hub, { scale: 1.05 }, { scale: 1 }, at + 0.04, 0.06, 'power1.in');
-    }
-    function stampIn(i, at, dur) { seg(stamps[i], { autoAlpha: 0, scale: 1.14 }, { autoAlpha: 1, scale: 1 }, at, dur, 'power3.out'); }
-
-    var plan = [{ sale: 0, to: 0 }, { sale: 1, to: 1 }, { sale: 2, to: 2 }, { sale: 3, to: 3, first: 0 }];
-    plan.forEach(function (s, i) {
-      if (i > 0) { /* clear the previous step */
-        var q = plan[i - 1];
-        seg(sales[q.sale], { autoAlpha: 1, y: 0 }, { autoAlpha: 0, y: -16 }, i, 0.1, 'power2.in');
-        seg(provs[q.to], { '--on': 1 }, { '--on': 0 }, i, 0.1);
-        seg(inkB[q.to], { strokeDashoffset: 0 }, { strokeDashoffset: -1 }, i, 0.12);
-        seg(inkA, { strokeDashoffset: 0 }, { strokeDashoffset: -1 }, i, 0.12);
-      }
-      if (s.first === undefined) {
-        seg(sales[s.sale], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 }, i + 0.02, 0.12, 'power2.out');
-        seg(inkA, { strokeDashoffset: 1 }, { strokeDashoffset: 0 }, i + 0.14, 0.12);
-        pulse(i + 0.26);
-        seg(inkB[s.to], { strokeDashoffset: 1 }, { strokeDashoffset: 0 }, i + 0.28, 0.16);
-        seg(provs[s.to], { '--on': 0 }, { '--on': 1 }, i + 0.44, 0.08);
-        stampIn(s.sale, i + 0.54, 0.1);
-      } else { /* plan B: first try the provider that is down, then reroute */
-        var f = s.first;
-        seg(sales[s.sale], { autoAlpha: 0, y: 16 }, { autoAlpha: 1, y: 0 }, i + 0.02, 0.12, 'power2.out');
-        seg(inkA, { strokeDashoffset: 1 }, { strokeDashoffset: 0 }, i + 0.12, 0.1);
-        pulse(i + 0.22);
-        seg(inkB[f], { strokeDashoffset: 1 }, { strokeDashoffset: 0 }, i + 0.24, 0.12);
-        seg(inkB[f], { opacity: 1 }, { opacity: 0 }, i + 0.36, 0.02);
-        seg(fail, { opacity: 0 }, { opacity: 1 }, i + 0.36, 0.02);
-        seg(provs[f], { '--down': 0 }, { '--down': 1 }, i + 0.36, 0.06);
-        seg(downNote, { height: 0, opacity: 0 }, { height: 'auto', opacity: 1 }, i + 0.38, 0.06);
-        seg(fail, { strokeDashoffset: 0 }, { strokeDashoffset: -1 }, i + 0.44, 0.1);
-        seg(inkB[s.to], { strokeDashoffset: 1 }, { strokeDashoffset: 0 }, i + 0.46, 0.14);
-        seg(provs[s.to], { '--on': 0 }, { '--on': 1 }, i + 0.6, 0.07);
-        stampIn(s.sale, i + 0.68, 0.09);
-      }
-    });
-    tl.to({}, { duration: 0.01 }, plan.length - 0.01); /* pad to exactly 4 units so scroll maps 1:1 */
-
-    return function () {
-      ScrollTrigger.removeEventListener('refreshInit', layout);
-      map.classList.remove('is-anim');
-      if (svg.parentNode) svg.parentNode.removeChild(svg);
-      if (prevActive) map.setAttribute('data-active', prevActive);
-    };
-  });
-})();
-(function () {
-  document.querySelectorAll("[data-switch]").forEach(function (sw) {
-    var tabs = sw.querySelectorAll("[role=tab]");
-    var panes = sw.querySelectorAll("[role=tabpanel]");
-    function show(i, focus) {
-      tabs.forEach(function (t, k) {
-        t.setAttribute("aria-selected", k === i ? "true" : "false");
-        t.setAttribute("tabindex", k === i ? "0" : "-1");
-        panes[k].hidden = k !== i;
-      });
-      if (focus) tabs[i].focus();
-    }
-    tabs.forEach(function (t, i) {
-      t.addEventListener("click", function () { show(i, false); });
-      t.addEventListener("keydown", function (e) {
-        var n = null;
-        if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
-        if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
-        if (e.key === "Home") n = 0;
-        if (e.key === "End") n = tabs.length - 1;
-        if (n !== null) { e.preventDefault(); show(n, true); }
-      });
-    });
-    show(0, false);
-  });
-})();
-</script>
-</body>
-</html>
+<section class="campo latao estreia"><div class="duas"><div class="fecho"><h2>Guarde um lugar na estreia</h2><p class="texto">Conte o que você vende e como recebe hoje. Respondemos por e-mail.</p><a class="botao" href="mailto:contato@orquestraio.com?subject=Quero%20acompanhar%20o%20Orquestraio&amp;body=Ol%C3%A1!%20Quero%20acompanhar%20o%20lan%C3%A7amento%20do%20Orquestraio.%0A%0ANome%3A%0AEmpresa%3A%0AO%20que%20voc%C3%AAs%20vendem%3A%0AComo%20recebem%20pagamentos%20hoje%20(Mercado%20Pago%2C%20Stripe%2C%20PayPal...)%3A%0A">Quero acompanhar</a><p>contato@orquestraio.com</p></div>
+<svg viewBox="-190 -240 420 240" aria-hidden="true"><g class="maestro" transform="translate(0 0) scale(1)">
+<path class="casaca" d="M-26 -104L-32 0H-2L0 -78L10 0H42L30 -12L24 -104Z"/>
+<g class="tronco" transform="rotate(52 0 -98)"><path class="manga" d="M-20 -168L-66 -150L-52 -108"/>
+<path class="casaca" d="M-36 -187H28L26 -94H-8L-70 -24L-44 -112Z"/>
+<path class="camisa" d="M28 -187V-112L0 -187Z"/>
+<path class="pele" d="M-8 -187V-238H27L43 -212L29 -207V-187Z"/>
+<path class="casaca" d="M2 -200L-20 -194L-18 -210L-40 -212L-25 -227L-42 -241L-21 -245L-24 -264L-3 -255L9 -270L20 -255L36 -257L28 -238L6 -234Z"/>
+<circle class="olho" cx="20" cy="-222" r="3"/>
+<path class="camisa" d="M16 -192L34 -182V-197L16 -186Z"/>
+<path class="manga" d="M12 -170L52 -140L10 -122"/><circle class="pele" cx="8" cy="-122" r="11"/></g></g></svg></div></section>
+</main><footer class="campo garrafa"><div class="pe"><svg class="logo" viewBox="0 -92 1272 424" role="img" aria-label="Orquestraio"><g class="tubo"><path transform="translate(0)" d="M21 57A36 36 0 0 1 93 57V153A36 36 0 0 1 21 153Z"/><path transform="translate(132)" d="M21 0V210M21 80V57A36 36 0 0 1 57 21H82"/><path transform="translate(232)" d="M21 57A36 36 0 0 1 93 57V153A36 36 0 0 1 21 153ZM93 0V330"/><path transform="translate(364)" d="M21 0V153A36 36 0 0 0 57 189A36 36 0 0 0 93 153M93 0V210"/><path transform="translate(496)" d="M21 111.3H93V57A36 36 0 0 0 57 21A36 36 0 0 0 21 57V153A36 36 0 0 0 57 189A36 36 0 0 0 93 153V155.4"/><path transform="translate(628)" d="M93 63V57A36 36 0 0 0 57 21A36 36 0 0 0 21 57V75.6C21 109.2 93 100.8 93 134.4V153A36 36 0 0 1 57 189A36 36 0 0 1 21 153V147"/><path transform="translate(760)" d="M31 -88V153A36 36 0 0 0 67 189H88M0 21H88"/><path transform="translate(866)" d="M21 0V210M21 80V57A36 36 0 0 1 57 21H82"/><path transform="translate(966)" d="M21 58.8V57A36 36 0 0 1 57 21A36 36 0 0 1 93 57V210M93 105H57A36 36 0 0 0 21 141V153A36 36 0 0 0 57 189A36 36 0 0 0 93 153"/><path transform="translate(1098)" d="M21 0V210"/><circle class="pingo" cx="1119" cy="-42" r="27"/><path transform="translate(1158)" d="M21 57A36 36 0 0 1 93 57V153A36 36 0 0 1 21 153Z"/></g></svg><nav aria-label="Rodapé"><a href="https://docs.orquestraio.com">Documentação</a><a href="sistema.html">Sistema visual</a><a href="mailto:contato@orquestraio.com?subject=Quero%20acompanhar%20o%20Orquestraio&amp;body=Ol%C3%A1!%20Quero%20acompanhar%20o%20lan%C3%A7amento%20do%20Orquestraio.%0A%0ANome%3A%0AEmpresa%3A%0AO%20que%20voc%C3%AAs%20vendem%3A%0AComo%20recebem%20pagamentos%20hoje%20(Mercado%20Pago%2C%20Stripe%2C%20PayPal...)%3A%0A">contato@orquestraio.com</a></nav></div>
+<p class="marcas">© 2026 Orquestraio. Mercado Pago, Stripe, PayPal e AbacatePay são marcas dos seus donos.</p></footer>
+<script src="onda.js"></script><script src="cena.js"></script></body></html>

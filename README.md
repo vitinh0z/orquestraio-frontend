@@ -1,7 +1,7 @@
 # orquestraio-frontend
 
 Landing page do Orquestraio, publicada pelo GitHub Pages em `orquestraio.com` a partir da pasta `docs/`.
-É HTML e CSS estáticos, sem etapa de build.
+É HTML, CSS e JavaScript estáticos: o que está em `docs/` vai ao ar como está.
 
 A documentação técnica fica em outro repositório: `orquestraio-docs` (`docs.orquestraio.com`).
 
@@ -9,14 +9,13 @@ A documentação técnica fica em outro repositório: `orquestraio-docs` (`docs.
 
 | Caminho | O que é |
 |---|---|
-| `docs/index.html` | A página inteira |
-| `docs/landing.css` | Estilos da landing |
-| `docs/tokens.css`, `docs/base.css` | Tokens de design (cores, espaços, tipografia) e estilos-base |
-| `docs/felt.svg`, `docs/cotton.svg`, `docs/favicon.svg` | Texturas de fundo e ícone |
-| `docs/screens/` | Telas ilustrativas do painel, em SVG |
-| `docs/vendor/` | GSAP e ScrollTrigger, usados na animação do mapa. Versão e licença em `docs/vendor/README.md` |
+| `docs/index.html`, `docs/sistema.html` | A landing e o guia do sistema visual. **Gerados**: não edite à mão |
+| `docs/estilo.css` | Tokens e estilos |
+| `docs/cena.js`, `docs/onda.js` | Onda do topo, disparo dos clipes e controles |
+| `docs/filme/` | Os quatro clipes da história do pedido 1045, nos formatos `largo` e `alto`, e as poses finais. **Gerados** |
+| `docs/cartaz.jpg`, `docs/favicon.svg` | Imagem de compartilhamento e ícone |
 | `docs/CNAME` | Domínio do GitHub Pages |
-| `tools/screens/` | Gerador dos SVGs de `docs/screens/` |
+| `tools/landing/` | Geradores das páginas e dos clipes |
 
 ## Rodar localmente
 
@@ -25,17 +24,22 @@ cd docs
 python -m http.server 8000
 ```
 
-Abra `http://localhost:8000`. Sirva por HTTP: as telas de `docs/screens/` são carregadas com `<object>`.
+Abra `http://localhost:8000`.
 
-## Telas ilustrativas
+## Mudar textos ou desenhos
 
-O painel do produto ainda não existe, então as telas da seção "Veja cada venda por dentro" são ilustrações.
+Edite `tools/landing/gerar.mjs` (textos e seções), `telas.mjs` (telas do painel) ou `formas.mjs` (letreiro e maestro) e rode, com Node 20 ou mais novo:
 
-- Para regerar depois de mudar uma cor: `cd tools/screens && python gen.py ../../docs/screens`.
-  As cores vêm de `tools/screens/oklch.py`, convertidas dos tokens de `docs/tokens.css`.
-- Quando houver prints reais, troque cada `<object data="screens/...">` por uma `<img>`.
+```sh
+node tools/landing/gerar.mjs
+```
 
-## Animação do mapa
+## Mudar os clipes
 
-A seção "Três caminhos e um plano B" usa uma timeline do GSAP ligada à rolagem (script no fim de `docs/index.html`).
-Em telas estreitas e com "reduzir movimento" ativado no sistema, a página usa a versão estática.
+As cenas ficam em `tools/landing/quadro.mjs`. Para gerar de novo, é preciso ter Chrome, `ffmpeg` e `puppeteer-core`:
+
+```sh
+PUPPETEER=<pasta do puppeteer-core> node tools/landing/render.mjs <pasta temporária>
+```
+
+Com "reduzir movimento" ativado no sistema ou sem JavaScript, a página mostra a pose final de cada clipe.
